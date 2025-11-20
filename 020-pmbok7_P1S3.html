@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PMBOK Guide 7th Edition - Section 3: Project Management Principles</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            color: #666;
+        }
+
+        .principles-overview {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .intro-text {
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .principles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .principle-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            border-left: 5px solid #667eea;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .principle-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .principle-card:hover::before {
+            opacity: 1;
+        }
+
+        .principle-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .principle-number {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2em;
+        }
+
+        .principle-icon {
+            font-size: 2.5em;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .principle-title {
+            font-size: 1.4em;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .principle-brief {
+            color: #666;
+            line-height: 1.5;
+            font-size: 0.95em;
+        }
+
+        .principle-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 40px;
+            position: relative;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: #f8f9fa;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 1.2em;
+        }
+
+        .close-modal:hover {
+            background: #e9ecef;
+            transform: rotate(90deg);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .modal-icon {
+            font-size: 3em;
+            color: #667eea;
+            margin-right: 20px;
+        }
+
+        .modal-title {
+            font-size: 2em;
+            color: #333;
+            flex: 1;
+        }
+
+        .modal-section {
+            margin-bottom: 30px;
+        }
+
+        .modal-section h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .modal-section p, .modal-section li {
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .modal-section ul {
+            padding-left: 20px;
+        }
+
+        .application-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .application-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .application-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .principles-interaction {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .interaction-diagram {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: center;
+            border: 2px solid #e9ecef;
+        }
+
+        .principles-circle {
+            display: inline-block;
+            width: 600px;
+            height: 600px;
+            position: relative;
+            max-width: 100%;
+        }
+
+        .center-principle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.1em;
+            z-index: 10;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .principle-orbit {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            animation: rotate 60s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .orbit-principle {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.9em;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .orbit-principle:hover {
+            transform: scale(1.2);
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            z-index: 100;
+        }
+
+        .principles-comparison {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .comparison-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .best-practices {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            border-radius: 15px;
+            padding: 30px;
+            color: white;
+            margin: 30px 0;
+        }
+
+        .best-practices h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .practices-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .practice-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .practice-card i {
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+
+        .practice-card h4 {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .practice-card p {
+            font-size: 0.9em;
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .modal-content {
+                margin: 20px;
+                padding: 30px;
+            }
+
+            .principles-circle {
+                width: 400px;
+                height: 400px;
+            }
+
+            .center-principle {
+                width: 100px;
+                height: 100px;
+                font-size: 0.9em;
+            }
+
+            .orbit-principle {
+                width: 60px;
+                height: 60px;
+                font-size: 0.8em;
+            }
+        }
+    </style>
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-compass"></i> PMBOK Guide 7th Edition</h1>
+            <p>Section 3: Project Management Principles - The Foundation of Modern Project Management</p>
+        </div>
+
+        <div class="principles-overview">
+            <div class="intro-text">
+                <p>The 12 Project Management Principles in PMBOK 7th Edition provide foundational guidance for decisions and behaviors across all project contexts. These principles are universal, adaptable guidelines that help project managers think critically, act ethically, and deliver value regardless of methodology, industry, or organizational culture.</p>
+            </div>
+
+            <h2 style="color: #667eea; font-size: 2em; margin-bottom: 30px; text-align: center;">
+                <i class="fas fa-star"></i> The 12 Project Management Principles
+            </h2>
+
+            <div class="principles-grid">
+                <div class="principle-card" onclick="openModal(1)">
+                    <div class="principle-number">1</div>
+                    <div class="principle-icon"><i class="fas fa-hands-helping"></i></div>
+                    <h3 class="principle-title">Be a Diligent, Respectful, and Caring Steward</h3>
+                    <p class="principle-brief">Act with integrity, care, and trustworthiness while considering financial, social, technical, and environmental impacts.</p>
+                </div>
+
+                <div class="principle-card" onclick="openModal(2)">
+                    <div class="principle-number">2</div>
+                    <div class="principle-icon"><i class="fas fa-users"></i></div>
+                    <h3 class="principle-title">Create a Collaborative Project Team Environment</h3>
+                    <p class="principle-brief">Foster an environment of open communication, mutual respect, trust, and shared ownership for optimal contributions.</p>
+                </div>
+
+                <div class="principle-card" onclick="openModal(3)">
+                    <div class="principle-number">3</div>
+                    <div class="principle-icon"><i class="fas fa-user-friends"></i></div>
+                    <h3 class="principle-title">Effectively Engage with Stakeholders</h3>
+                    <p class="principle-brief">Proactively engage with stakeholders to the degree needed to advance value delivery and manage expectations.</p>
+                </div>
+
+                <div class="principle-card" onclick="openModal(4)">
+                    <div class="principle-number">4</div>
+                    <div class="principle-icon"><i class="fas fa-bullseye"></i></div>
+                    <h3 class="principle-title">Focus on Value</h3>
+                    <p class="principle-brief">Continually evaluate progress and adapt to maximize expected value, focusing on outcomes over outputs.</p>
+                </div>
+
+                <div class="principle-card" onclick="openModal(5)">
+                    <div class="principle-number">5</div>
+                    <div class="principle-icon"><i class="fas fa-project-diagram"></i></div>
+                    <h3 class="principle-title">Recognize, Evaluate, and Respond to System Interactions</h3>
+                    <p class="principle-brief">Take a holistic view of how project parts interact with each other and external systems to leverage positive outcomes.</p>
+                </div>
+
+                <div class="principle-card" onclick="openModal(6)">
+                    <div class="principle-number">6</div>
+                    <div class="principle-icon"><i class="fas fa-crown"></i></div>
+                    <h3 class="principle-title">Demonstrate Leadership Behaviors</h3>
+                    <p class="principle-brief">Promote project success through effective leadership that differs from authority and adapts to situations.</p>
+                </div>
+
+                <div class="principle-card" onclick="openModal(7)">
+                    <div class="principle-number">7</div>
+                    <div class="principle-icon"><i class="fas fa-cogs"></i></div>
+                    <h3 class="principle-title">Tailor Based on Context</h3>
+                    <p class="principle-brief">Adapt approaches to the unique project context using iterative and continuous "just enough" processes.</p>
+                </div>
+
+                <div class="principle-card" onclick="openModal(8)">
+                    <div class="principle-number">8</div>
+                    <div class="principle-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3 class="principle-title">Build Quality into Processes and Deliverables</h3>
+                    <p class="principle-brief">Ensure project processes are appropriate and effective, meeting stakeholder expectations and requirements.</p>
+                </div>
+
+                <div class="principle-card" onclick="openModal(9)">
+                    <div class="principle-number">9</div>
+                    <div class="principle-icon"><i class="fas fa-network-wired"></i></div>
+                    <h3 class="principle-title">Navigate Complexity</h3>
+                    <p class="principle-brief">Stay vigilant in identifying complexity elements and use various methods to reduce their amount or impact.</p>
+                </div>
+
+                <div class="principle-card" onclick="openModal(10)">
+                    <div class="principle-number">10</div>
+                    <div class="principle-icon"><i class="fas fa-balance-scale"></i></div>
+                    <h3 class="principle-title">Optimize Risk Responses</h3>
+                    <p class="principle-brief">Address risks continually using cost-effective, realistic responses agreed upon by stakeholders.</p>
+                </div>
+
+                <div class="principle-card" onclick="openModal(11)">
+                    <div class="principle-number">11</div>
+                    <div class="principle-icon"><i class="fas fa-sync-alt"></i></div>
+                    <h3 class="principle-title">Embrace Adaptability and Resiliency</h3>
+                    <p class="principle-brief">Build adaptability and resiliency to help projects accommodate change and recover from setbacks.</p>
+                </div>
+
+                <div class="principle-card" onclick="openModal(12)">
+                    <div class="principle-number">12</div>
+                    <div class="principle-icon"><i class="fas fa-exchange-alt"></i></div>
+                    <h3 class="principle-title">Enable Change to Achieve the Envisioned Future State</h3>
+                    <p class="principle-brief">Use structured approaches to help transition from current state to desired future state through stakeholder engagement.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="principles-interaction">
+            <h2 style="color: #667eea; font-size: 2em; margin-bottom: 30px; text-align: center;">
+                <i class="fas fa-sync"></i> Principles Integration
+            </h2>
+            <p style="text-align: center; font-size: 1.1em; color: #666; margin-bottom: 30px;">
+                The 12 principles work together as an interconnected system rather than isolated rules, creating a holistic framework for project success.
+            </p>
+            
+            <div class="interaction-diagram">
+                <div class="principles-circle">
+                    <div class="center-principle">Value<br>Delivery</div>
+                    <div class="principle-orbit">
+                        <div class="orbit-principle" style="top: 10%; left: 50%; transform: translateX(-50%);">
+                            Stewardship
+                        </div>
+                        <div class="orbit-principle" style="top: 25%; right: 15%;">
+                            Team
+                        </div>
+                        <div class="orbit-principle" style="top: 50%; right: 10%; transform: translateY(-50%);">
+                            Stakeholders
+                        </div>
+                        <div class="orbit-principle" style="bottom: 25%; right: 15%;">
+                            Value
+                        </div>
+                        <div class="orbit-principle" style="bottom: 10%; left: 50%; transform: translateX(-50%);">
+                            Systems
+                        </div>
+                        <div class="orbit-principle" style="bottom: 25%; left: 15%;">
+                            Leadership
+                        </div>
+                        <div class="orbit-principle" style="top: 50%; left: 10%; transform: translateY(-50%);">
+                            Tailoring
+                        </div>
+                        <div class="orbit-principle" style="top: 25%; left: 15%;">
+                            Quality
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="principles-comparison">
+            <h2 style="color: #667eea; font-size: 2em; margin-bottom: 30px; text-align: center;">
+                <i class="fas fa-chart-line"></i> PMI Principles vs. Agile Principles
+            </h2>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Aspect</th>
+                        <th>PMI Principles (PMBOK 7)</th>
+                        <th>Agile Principles</th>
+                        <th>Integration Benefits</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Focus</strong></td>
+                        <td>Value delivery, governance, ethics, long-term organizational impact</td>
+                        <td>Customer satisfaction, iterative delivery, technical excellence</td>
+                        <td>Speed with accountability and strategic alignment</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Scope</strong></td>
+                        <td>All project types and methodologies</td>
+                        <td>Primarily software and adaptive environments</td>
+                        <td>Universal applicability with agile flexibility</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Leadership</strong></td>
+                        <td>Demonstrated by PM or any team member, adaptable styles</td>
+                        <td>Face-to-face conversation, servant leadership</td>
+                        <td>Comprehensive leadership approach for all contexts</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Quality</strong></td>
+                        <td>Built into processes and deliverables, meeting requirements</td>
+                        <td>Continuous attention to technical excellence</td>
+                        <td>Process quality with technical excellence</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Change</strong></td>
+                        <td>Structured approach, stakeholder engagement, organizational transition</td>
+                        <td>Welcome changing requirements, competitive advantage</td>
+                        <td>Structured agility with organizational change management</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Stakeholders</strong></td>
+                        <td>Proactive engagement to degree needed, expectation management</td>
+                        <td>Business and developers work together daily</td>
+                        <td>Strategic stakeholder management with daily collaboration</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="best-practices">
+                <h3><i class="fas fa-trophy"></i> Best Practices for Applying the Principles</h3>
+                <div class="practices-grid">
+                    <div class="practice-card">
+                        <i class="fas fa-eye"></i>
+                        <h4>Make Principles Visible</h4>
+                        <p>Display principles prominently in dashboards, kick-off decks, or retrospectives for regular reference and team alignment.</p>
+                    </div>
+                    <div class="practice-card">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h4>Integrate into Planning</h4>
+                        <p>Link each principle to planning activities at project outset to shape foundational decisions and prevent siloed thinking.</p>
+                    </div>
+                    <div class="practice-card">
+                        <i class="fas fa-comments"></i>
+                        <h4>Reference in Decisions</h4>
+                        <p>Use principles explicitly when resolving conflicts, prioritizing tasks, or making trade-off decisions.</p>
+                    </div>
+                    <div class="practice-card">
+                        <i class="fas fa-sync"></i>
+                        <h4>Review and Reflect</h4>
+                        <p>At milestones or closure, assess how well principles were demonstrated and document insights for future projects.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for detailed principle information -->
+    <div id="principleModal" class="principle-modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="modal-header">
+                <div class="modal-icon" id="modalIcon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <h2 class="modal-title" id="modalTitle">
+                    Principle Title
+                </h2>
+            </div>
+
+            <div id="modalContent">
+                <!-- Content will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const principles = {
+            1: {
+                title: "Be a Diligent, Respectful, and Caring Steward",
+                icon: "fas fa-hands-helping",
+                content: `
+                    <div class="modal-section">
+                        <h3><i class="fas fa-info-circle"></i> What It Means</h3>
+                        <p>Stewardship encompasses responsibilities within and external to the organization, requiring integrity, care, trustworthiness, and compliance. It involves considering financial, social, technical, and environmental impacts of project decisions.</p>
+                    </div>
+                    
+                    <div class="modal-section">
+                        <h3><i class="fas fa-key"></i> Key Components</h3>
+                        <ul>
+                            <li><strong>Integrity:</strong> Acting with honesty and ethical conduct in all project activities</li>
+                            <li><strong>Care:</strong> Demonstrating concern for people, resources, and organizational outcomes</li>
+                            <li><strong>Trustworthiness:</strong> Building confidence through consistent, reliable behavior</li>
+                            <li><strong>Compliance:</strong> Adhering to regulations, standards, and organizational policies</li>
+                            <li><strong>Awareness:</strong> Considering financial, social, technical, and environmental impacts</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="modal-section">
+                        <h3><i class="fas fa-lightbulb"></i> Practical Applications</h3>
+                        <div class="application-grid">
+                            <div class="application-card">
+                                <h4>Resource Management</h4>
+                                <p>Using organizational resources efficiently and responsibly, considering long-term impacts over short-term gains.</p>
+                            </div>
+                            <div class="application-card">
+                                <h4>Ethical Decision-Making</h4>
+                                <p>Making choices that protect stakeholder interests even when unpopular or challenging.</p>
+                            </div>
+                            <div class="application-card">
+                                <h4>Environmental Responsibility</h4>
+                                <p>Considering and minimizing environmental impacts of project activities and deliverables.</p>
+                            </div>
+                            <div class="application-card">
+                                <h4>Social Impact</h4>
+                                <p>Evaluating and addressing social consequences of project decisions on communities and stakeholders.</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            2: {
+                title: "Create a Collaborative Project Team Environment",
+                icon: "fas fa-users",
+                content: `
+                    <div class="modal-section">
+                        <h3><i class="fas fa-info-circle"></i> What It Means</h3>
+                        <p>Projects are delivered by project teams that often establish their own local culture. A collaborative environment facilitates alignment with organizational cultures, team learning, optimal contributions, and desired outcomes.</p>
+                    </div>
+                    
+                    <div class="modal-section">
+                        <h3><i class="fas fa-key"></i> Key Components</h3>
+                        <ul>
+                            <li><strong>Open Communication:</strong> Fostering transparent dialogue and information sharing</li>
+                            <li><strong>Mutual Respect:</strong> Valuing diverse perspectives and contributions</li>
+                            <li><strong>Trust Building:</strong> Creating psychological safety for team members</li>
+                            <li><strong>Shared Ownership:</strong> Encouraging collective responsibility for outcomes</li>
+                            <li><strong>Continuous Learning:</strong> Supporting team development and knowledge sharing</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="modal-section">
+                        <h3><i class="fas fa-lightbulb"></i> Practical Applications</h3>
+                        <div class="application-grid">
+                            <div class="application-card">
+                                <h4>Retrospectives</h4>
+                                <p>Using retrospectives to improve communication and create safe spaces for honest feedback.</p>
+                            </div>
+                            <div class="application-card">
+                                <h4>Team Building</h4>
+                                <p>Investing in activities that foster trust, collaboration, and shared understanding.</p>
+                            </div>
+                            <div class="application-card">
+                                <h4>Conflict Resolution</h4>
+                                <p>Addressing conflicts constructively and turning them into learning opportunities.</p>
+                            </div>
+                            <div class="application-card">
+                                <h4>Cultural Alignment</h4>
+                                <p>Balancing team culture with broader organizational values and practices.</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            3: {
+                title: "Effectively Engage with Stakeholders",
+                icon: "fas fa-user-friends",
+                content: `
+                    <div class="modal-section">
+                        <h3><i class="fas fa-info-circle"></i> What It Means</h3>
+                        <p>Stakeholders influence projects, performance, and outcomes. Project teams serve other stakeholders by engaging with them proactively and to the degree needed to advance value delivery.</p>
+                    </div>
+                    
+                    <div class="modal-section">
+                        <h3><i class="fas fa-key"></i> Key Components</h3>
+                        <ul>
+                            <li><strong>Stakeholder Identification:</strong> Recognizing all parties affected by the project</li>
+                            <li><strong>Proactive Engagement:</strong> Initiating communication rather than waiting for issues</li>
+                            <li><strong>Expectation Management:</strong> Balancing diverse stakeholder needs and expectations</li>
+                            <li><strong>Value Alignment:</strong> Ensuring project outcomes deliver stakeholder value</li>
+                            <li><strong>Relationship Building:</strong> Developing trust and productive working relationships</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="modal-section">
+                        <h3><i class="fas fa-lightbulb"></i> Practical Applications</h3>
+                        <div class="application-grid">
+                            <div class="application-card">
+                                <h4>Stakeholder Mapping</h4>
+                                <p>Using power-interest grids and other tools to understand and prioritize stakeholder engagement.</p>
+                            </div>
+                            <div class="application-card">
+                                <h4>Communication Planning</h4>
+                                <p>Tailoring communication methods and frequency to stakeholder preferences and needs.</p>
+                            </div>
+                            <div class="application-card">
+                                <h4>Feedback Mechanisms</h4>
+                                <p>Establishing regular channels for stakeholder input and incorporating feedback into decisions.</p>
+                            </div>
+                            <div class="application-card">
+                                <h4>Conflict Management</h4>
+                                <p>Addressing competing stakeholder interests through negotiation and compromise.</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            4: {
+                title: "Focus on Value",
+                icon: "fas fa-bullseye",
+                content: `
+                    <div class="modal-section">
+                        <h3><i class="fas fa-info-circle"></i> What It Means</h3>
+                        <p>Value is the ultimate indicator of project success. It can be realized throughout the project, at the end, or even after completion. A focus on outcomes allows teams to support intended benefits that lead to value creation.</p>
+                    </div>
+                    
+                    <div class="modal-section">
+                        <h3><i class="fas fa-key"></i> Key Components</h3>
+                        <ul>
+                            <li><strong>Value Definition:</strong> Understanding what constitutes value for different stakeholders</li>
+                            <li><strong>Outcome Focus:</strong> Prioritizing benefits and results over outputs and activities</li>
+                            <li><strong>Continuous Evaluation:</strong> Regularly assessing progress against value metrics</li>
+                            <li><strong>Adaptation:</strong> Modifying approaches to maximize expected value</li>
+                            <li><strong>Benefits Realization:</strong> Ensuring delivered outputs translate into tangible benefits</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="modal-section">
+                        <h3><i class="fas fa-lightbulb"></i> Practical Applications</h3>
+                        <div class="application-grid">
+                            <div class="application-card">
+                                <h4>Value Metrics</h4>
+                                <p>Establishing clear metrics like ROI, NPV, Benefit-Cost Ratio, and other value indicators.</p>
+                            </div>
+                            <div class="application-card">
+                                <h4>Benefits Management</h4>
+                                <p>Tracking benefits from project initiation through post-implementation to ensure value realization.</p>
+                            </div>
+                            <div class="application-card">
+                                <h4>Scope Prioritization</h4>
+                                <p>Making scope decisions based on value contribution rather than technical feasibility alone.</p>
+                            </div>
+                            <div class="application-card">
+                                <h4>Trade-off Analysis</strong></h4>
+                                <p>Evaluating trade-offs between scope, schedule, cost, and quality based on value impact.</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            5: {
+                title: "Recognize, Evaluate, and Respond to System Interactions",
+                icon: "fas fa-project-diagram",
+                content: `
+                    <div class="modal-section">
+                        <h3><i class="fas fa-info-circle"></i> What It Means</h3>
+                        <p>A project is a system of interdependent and interacting domains. Systems thinking involves taking a holistic view of how project parts interact with each other and external systems to leverage positive outcomes.</p>
+                    </div>
+                    
+                    <div class="modal-section">
+                        <h3><i class="fas fa-key"></i> Key Components</h3>
+                        <ul>
+                            <li><strong>Holistic Thinking:</strong> Understanding the project as an integrated system</li>
+                            <li><strong>Dependency Analysis:</strong> Recognizing interconnections between project elements</li>
+                            <li><strong>External Awareness:</strong> Considering organizational and environmental influences</li>
+                            <li><strong>Feedback Loops:</strong> Understanding how actions create ripple effects</li>
+                            <li><strong>Responsive Action:</strong> Adapting based on system dynamics and interactions</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="modal-section">
+                        <h3><i class="fas fa-lightbulb"></i> Practical Applications</h3>
+                        <div class="application-grid">
+                            <div class="application-card">
+                                <h4>Dependency Mapping</h4>
+                                <p>Visualizing and managing interdependencies between tasks, teams, and external factors.</p>
+                            </div>
+                            <div class="application-card">
+                                <h4>Integration Planning</h4>
+                                <p>Coordinating project activities with broader organizational initiatives and operations.</p>
+                            </div>
+                            <div class="application-card">
+                                <h4>Impact Analysis</h4>
+                                <p>Evaluating how project decisions affect other projects, programs, and organizational systems.</p>
+                            </div>
+                            <div class="application-card">
+                                <h4>Causal Loop Analysis</h4>
+                                <p>Using systems thinking tools to understand complex cause-and-effect relationships.</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            6: {
+                title: "Demonstrate Leadership Behaviors",
+                icon: "fas fa-crown",
+                content: `
+                    <div class="modal-section">
+                        <h3><i class="fas fa-info-circle"></i> What It Means</h3>
+                        <p>Effective leadership promotes project success and positive outcomes. Leadership differs from authority and can be implemented by the project manager or any team member, adapting styles to situations.</p>
+                    </div>
+                    
+                    <div class="modal-section">
+                        <h3><i class="fas fa-key"></i> Key Components</h3>
+                        <ul>
+                            <li><strong>Vision Setting:</strong> Establishing and maintaining clear project vision and objectives</li>
+                            <li><strong>Situational Leadership:</strong> Adapting leadership style to team maturity and context</li>
+                            <li><strong>Motivation:</strong> Using different techniques to inspire team members</li>
+                            <li><strong>Emotional Intelligence:</strong> Understanding and managing emotions in self and others</li>
+                            <li><strong>Ethical Conduct:</strong> Modeling desired behaviors in honesty and integrity</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="modal-section">
+                        <h3><i class="fas fa-lightbulb"></i> Practical Applications</h3>
+                        <div class="application-grid">
+                            <div class="application-card">
+                                <h4>Servant Leadership</h4>
+                                <p>Removing obstacles, shielding from distractions, providing development opportunities.</p>
+                            </div>
+                            <div class="application-card">
+                                <h4>Decision Making</h4>
+                                <p>Demonstrating critical thinking and involving appropriate stakeholders in decisions.</p>
+                            </div>
+                            <div class="application-card">
+                                <h4>Conflict Management</h4>
+                                <p>Facilitating constructive dialogue and finding mutually beneficial solutions.</p>
+                            </div>
+                            <div class="application-card">
+                                <h4>Change Leadership</h4>
+                                <p>Inspiring and guiding teams through organizational and project transformations.</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            7: {
+                title: "Tailor Based on Context",
+                icon: "fas fa-cogs",
+                content: `
+                    <div class="modal-section">
+                        <h3><i class="fas fa-info-circle"></i> What It Means</h3>
+                        <p>Each project is unique. Success depends on adapting to the unique project context to determine the most appropriate methods. Tailoring is iterative and continuous, using "just enough" process.</p>
+                    </div>
+                    
+                    <div class="modal-section">
+                        <h3><i class="fas fa-key"></i> Key Components</h3>
+                        <ul>
+                            <li><strong>Context Assessment:</strong> Evaluating project characteristics, environment, and constraints</li>
+                            <li><strong>Method Selection:</strong> Choosing appropriate development approaches and processes</li>
+                            <li><strong>Process Optimization:</strong> Using "just enough" process to achieve desired outcomes</li>
+                            <li><strong>Continuous Adaptation:</strong> Iteratively refining approaches based on feedback and learning</li>
+                            <li><strong>Organizational Fit:</strong> Aligning project methods with organizational culture and capabilities</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="modal-section">
+                        <h3><i class="fas fa-lightbulb"></i> Practical Applications</h3>
+                        <div class="application-grid">
+                            <div class="application-card">
+                                <h4>Development Approach Selection</h4>
+                                <p>Choosing between predictive, adaptive, or hybrid approaches based on project context.</p>
+                            </div>
+                            <div class="application-card">
+                                <h4>Process Customization</h4>
+                                <p>Adapting standard processes to fit project size, complexity, and team capabilities.</p>
+                            </div>
+                            <div class="application-card">
+                                <h4>Tool Selection</h4>
+                                <p>Selecting appropriate tools and techniques based on project needs and team expertise.</p>
+                            </div>
+                            <div class="application-card">
+                                <h4>Governance Adaptation</h4>
+                                <p>Tailoring oversight and control mechanisms to project risk and complexity.</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            8: {
+                title: "Build Quality into Processes and Deliverables",
+                icon: "fas fa-shield-alt",
+                content: `
+                    <div class="modal-section">
+                        <h3><i class="fas fa-info-circle"></i> What It Means</h3>
+                        <p>Project quality entails satisfying stakeholder expectations and fulfilling requirements. Quality focuses on meeting acceptance criteria for deliverables and ensuring project processes are appropriate and effective.</p>
+                    </div>
+                    
+                    <div class="modal-section">
+                        <h3><i class="fas fa-key"></i> Key Components</h3>
+                        <ul>
+                            <li><strong>Requirements Compliance:</strong> Meeting stated and implied stakeholder requirements</li>
+                            <li><strong>Process Quality:</strong> Ensuring project processes are appropriate and effective</li>
+                            <li><strong>Continuous Improvement:</strong> Implementing ongoing quality enhancement activities</li>
+                            <li><strong>Prevention over Inspection:</strong> Building quality in rather than inspecting it out</li>
+                            <li><strong>Stakeholder Satisfaction:</strong> Meeting or exceeding stakeholder expectations</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="modal-section">
+                        <h3><i class="fas fa-lightbulb"></i> Practical Applications</h3>
+                        <div class="application-grid">
+                            <div class="application-card">
+                                <h4>Quality Planning</h4>
+                                <p>Defining quality metrics, acceptance criteria, and quality assurance activities.</p>
+                            </div>
+                            <div class="application-card">
+                                <h4>Continuous Integration</h4>
+                                <p>Implementing automated testing and integration to catch issues early.</p>
+                            </div>
+                            <div class="application-card">
+                                <h4>Peer Reviews</h4>
+                                <p>Using collaborative review processes to improve quality and knowledge sharing.</p>
+                            </div>
+                            <div class="application-card">
+                                <h4>Quality Metrics</h4>
+                                <p>Tracking and analyzing quality indicators to drive process improvements.</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            9: {
+                title: "Navigate Complexity",
+                icon: "fas fa-network-wired",
+                content: `
+                    <div class="modal-section">
+                        <h3><i class="fas fa-info-circle"></i> What It Means</h3>
+                        <p>Complexity results from human behavior, system interactions, uncertainty, and ambiguity. It can emerge at any point and affect value, scope, communications, stakeholders, and risk. Teams must stay vigilant and use methods to reduce complexity.</p>
+                    </div>
+                    
+                    <div class="modal-section">
+                        <h3><i class="fas fa-key"></i> Key Components</h3>
+                        <ul>
+                            <li><strong>Complexity Detection:</strong> Identifying emerging complexity elements and sources</li>
+                            <li><strong>Structural Approaches:</strong> Using decomposition and visualization to manage complexity</li>
+                            <li><strong>Adaptive Strategies:</strong> Maintaining flexibility in approaches and plans</li>
+                            <li><strong>Knowledge Management:</strong> Leveraging collective intelligence to address complexity</li>
+                            <li><strong>Continuous Monitoring:</strong> Staying vigilant for complexity emergence throughout project</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="modal-section">
+                        <h3><i class="fas fa-lightbulb"></i> Practical Applications</h3>
+                        <div class="application-grid">
+                            <div class="application-card">
+                                <h4>Dependency Mapping</h4>
+                                <p>Creating visual maps of interdependencies to identify complexity clusters.</p>
+                            </div>
+                            <div class="application-card">
+                                <h4>Iterative Planning</h4>
+                                <p>Using rolling-wave planning to address emerging complexity progressively.</p>
+                            </div>
+                            <div class="application-card">
+                                <h4>Expert Consultation</h4>
+                                <p>Engaging subject matter experts to navigate complex technical or business challenges.</p>
+                            </div>
+                            <div class="application-card">
+                                <h4>Simplification Techniques</h4>
+                                <p>Breaking complex problems into manageable components and tackling them systematically.</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            10: {
+                title: "Optimize Risk Responses",
+                icon: "fas fa-balance-scale",
+                content: `
+                    <div class="modal-section">
+                        <h3><i class="fas fa-info-circle"></i> What It Means</h3>
+                        <p>Individual and overall risks can impact projects. Risks can be positive (opportunities) or negative (threats). They should be addressed continually using cost-effective, realistic responses agreed upon by stakeholders.</p>
+                    </div>
+                    
+                    <div class="modal-section">
+                        <h3><i class="fas fa-key"></i> Key Components</h3>
+                        <ul>
+                            <li><strong>Risk Identification:</strong> Continuously identifying both threats and opportunities</li>
+                            <li><strong>Risk Analysis:</strong> Evaluating probability and impact of identified risks</li>
+                            <li><strong>Response Planning:</strong> Developing appropriate strategies for each risk</li>
+                            <li><strong>Response Optimization:</strong> Ensuring responses are cost-effective and realistic</li>
+                            <li><strong>Risk Monitoring:</strong> Continuously tracking risks and response effectiveness</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="modal-section">
+                        <h3><i class="fas fa-lightbulb"></i> Practical Applications</h3>
+                        <div class="application-grid">
+                            <div class="application-card">
+                                <h4>Risk Register</h4>
+                                <p>Maintaining live risk documentation with regular review and updates.</p>
+                            </div>
+                            <div class="application-card">
+                                <h4>Opportunity Exploitation</h4>
+                                <p>Actively seeking and capitalizing on positive risks to enhance project value.</p>
+                            </div>
+                            <div class="application-card">
+                                <h4>Risk Sharing</h4>
+                                <p>Transferring or sharing risks with partners, vendors, or insurance providers.</p>
+                            </div>
+                            <div class="application-card">
+                                <h4>Contingency Planning</h4>
+                                <p>Developing fallback plans for high-impact risks with appropriate reserves.</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            11: {
+                title: "Embrace Adaptability and Resiliency",
+                icon: "fas fa-sync-alt",
+                content: `
+                    <div class="modal-section">
+                        <h3><i class="fas fa-info-circle"></i> What It Means</h3>
+                        <p>Adaptability is the ability to respond to changing conditions. Resiliency is the ability to absorb impacts and recover quickly from setbacks. Building these capabilities helps projects accommodate change and advance work.</p>
+                    </div>
+                    
+                    <div class="modal-section">
+                        <h3><i class="fas fa-key"></i> Key Components</h3>
+                        <ul>
+                            <li><strong>Flexible Planning:</strong> Creating plans that can adapt to changing circumstances</li>
+                            <li><strong>Change Readiness:</strong> Building team and organizational capacity for change</li>
+                            <li><strong>Recovery Planning:</strong> Developing strategies to bounce back from setbacks</li>
+                            <li><strong>Learning Culture:</strong> Fostering continuous learning and adaptation</li>
+                            <li><strong>Outcome Focus:</strong> Maintaining focus on desired outcomes while adapting approaches</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="modal-section">
+                        <h3><i class="fas fa-lightbulb"></i> Practical Applications</h3>
+                        <div class="application-grid">
+                            <div class="application-card">
+                                <h4>Iterative Development</h4>
+                                <p>Using iterative approaches that allow course correction based on feedback and learning.</p>
+                            </div>
+                            <div class="application-card">
+                                <h4>Buffer Management</h4>
+                                <p>Maintaining appropriate time, cost, and scope buffers for uncertainty absorption.</p>
+                            </div>
+                            <div class="application-card">
+                                <h4>Team Cross-training</h4>
+                                <p>Building team versatility to handle changing roles and responsibilities.</p>
+                            </div>
+                            <div class="application-card">
+                                <h4>Scenario Planning</h4>
+                                <p>Preparing for multiple potential futures and developing response strategies.</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            12: {
+                title: "Enable Change to Achieve the Envisioned Future State",
+                icon: "fas fa-exchange-alt",
+                content: `
+                    <div class="modal-section">
+                        <h3><i class="fas fa-info-circle"></i> What It Means</h3>
+                        <p>A structured approach to change helps transition from current state to desired future state. Change can originate from internal or external sources and can be challenging as not all stakeholders embrace change.</p>
+                    </div>
+                    
+                    <div class="modal-section">
+                        <h3><i class="fas fa-key"></i> Key Components</h3>
+                        <ul>
+                            <li><strong>Change Assessment:</strong> Evaluating need, scope, and impact of proposed changes</li>
+                            <li><strong>Stakeholder Engagement:</strong> Involving stakeholders in change planning and implementation</li>
+                            <li><strong>Transition Planning:</strong> Developing structured approaches for organizational change</li>
+                            <li><strong>Resistance Management:</strong> Addressing change fatigue and stakeholder resistance</li>
+                            <li><strong>Sustainability Planning:</strong> Ensuring changes are maintained over the long term</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="modal-section">
+                        <h3><i class="fas fa-lightbulb"></i> Practical Applications</h3>
+                        <div class="application-grid">
+                            <div class="application-card">
+                                <h4>Change Management Plan</h4>
+                                <p>Developing comprehensive plans for communication, training, and support.</p>
+                            </div>
+                            <div class="application-card">
+                                <h4>Stakeholder Communication</h4>
+                                <p>Maintaining transparent communication about change reasons, benefits, and impacts.</p>
+                            </div>
+                            <div class="application-card">
+                                <h4>Training Programs</h4>
+                                <p>Providing appropriate training and support to enable successful change adoption.</p>
+                            </div>
+                            <div class="application-card">
+                                <h4>Feedback Mechanisms</h4>
+                                <p>Establishing channels for stakeholder input and adjusting approaches based on feedback.</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        function openModal(principleNumber) {
+            const principle = principles[principleNumber];
+            const modal = document.getElementById('principleModal');
+            const modalIcon = document.getElementById('modalIcon');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalContent = document.getElementById('modalContent');
+
+            modalIcon.innerHTML = `<i class="${principle.icon}"></i>`;
+            modalTitle.textContent = principle.title;
+            modalContent.innerHTML = principle.content;
+
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('principleModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('principleModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Add smooth scroll animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all cards
+            document.querySelectorAll('.principle-card, .application-card, .practice-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+
+            // Add hover effects to orbit principles
+            document.querySelectorAll('.orbit-principle').forEach(principle => {
+                principle.addEventListener('click', function() {
+                    const principleText = this.textContent.trim();
+                    const principleNumber = Object.keys(principles).find(key => 
+                        principles[key].title.toLowerCase().includes(principleText.toLowerCase())
+                    );
+                    if (principleNumber) {
+                        openModal(parseInt(principleNumber));
+                    }
+                });
+            });
+        });
+
+        // Add keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

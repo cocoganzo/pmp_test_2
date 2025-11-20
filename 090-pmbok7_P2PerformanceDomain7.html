@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PMBOK Guide 7th Edition - Measurement Performance Domain (Performance Domain 7)</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #3b82f6;
+            --accent-color: #60a5fa;
+            --light-color: #dbeafe;
+            --dark-color: #1e293b;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --purple-color: #8b5cf6;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-4: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            --gradient-5: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: var(--gradient-1);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(20px, 20px); }
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        .domain-overview {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .domain-overview h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .domain-overview p {
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+
+        .section {
+            background: white;
+            margin-bottom: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-header {
+            background: var(--gradient-2);
+            color: white;
+            padding: 25px 30px;
+            font-size: 1.8em;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-content {
+            padding: 30px;
+        }
+
+        .outcomes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .outcome-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            transform: translateY(0);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .outcome-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .outcome-card:hover::before {
+            left: 100%;
+        }
+
+        .outcome-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .outcome-card h3 {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .outcome-card p {
+            line-height: 1.6;
+            opacity: 0.95;
+        }
+
+        .components-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .component-card {
+            background: var(--light-color);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid var(--secondary-color);
+            transition: all 0.3s ease;
+        }
+
+        .component-card:hover {
+            background: #bfdbfe;
+            transform: translateX(5px);
+        }
+
+        .component-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2em;
+        }
+
+        .component-card p {
+            line-height: 1.6;
+        }
+
+        .measurement-cycle {
+            background: var(--gradient-4);
+            padding: 40px;
+            border-radius: 15px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .cycle-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .cycle-step {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            flex: 1;
+            min-width: 180px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .cycle-step:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .cycle-step::after {
+            content: '→';
+            position: absolute;
+            right: -25px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2em;
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        .cycle-step:last-child::after {
+            display: none;
+        }
+
+        .cycle-step h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .cycle-step p {
+            font-size: 0.9em;
+            color: var(--dark-color);
+        }
+
+        .metrics-showcase {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid var(--accent-color);
+        }
+
+        .metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .metric-icon {
+            font-size: 2.5em;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+
+        .metric-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .metric-description {
+            font-size: 0.95em;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        .evm-section {
+            background: var(--gradient-5);
+            padding: 40px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .evm-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .evm-metric {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .evm-formula {
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            color: var(--primary-color);
+            margin: 10px 0;
+            padding: 10px;
+            background: var(--light-color);
+            border-radius: 5px;
+        }
+
+        .evm-interpretation {
+            font-size: 0.9em;
+            color: var(--dark-color);
+            margin-top: 10px;
+        }
+
+        .pitfalls-section {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            padding: 40px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .pitfalls-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .pitfall-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid var(--danger-color);
+            transition: all 0.3s ease;
+        }
+
+        .pitfall-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .pitfall-card h4 {
+            color: var(--danger-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dashboard-demo {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .dashboard-widget {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+        }
+
+        .widget-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .widget-title {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .widget-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: var(--secondary-color);
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .widget-trend {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9em;
+        }
+
+        .trend-up {
+            color: var(--success-color);
+        }
+
+        .trend-down {
+            color: var(--danger-color);
+        }
+
+        .interaction-diagram {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .domain-wheel {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 40px 0;
+            position: relative;
+        }
+
+        .wheel-container {
+            position: relative;
+            width: 500px;
+            height: 500px;
+        }
+
+        .center-domain {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--gradient-1);
+            color: white;
+            padding: 20px;
+            border-radius: 50%;
+            width: 120px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: bold;
+            z-index: 10;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .outer-domain {
+            position: absolute;
+            background: var(--gradient-3);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            width: 140px;
+            text-align: center;
+            font-weight: 600;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .outer-domain:hover {
+            transform: scale(1.1);
+            z-index: 5;
+        }
+
+        .domain-stakeholder { top: 20px; left: 180px; }
+        .domain-team { top: 100px; right: 40px; }
+        .domain-approach { bottom: 100px; right: 40px; }
+        .domain-planning { bottom: 20px; left: 180px; }
+        .domain-work { bottom: 100px; left: 40px; }
+        .domain-delivery { top: 100px; left: 40px; }
+        .domain-uncertainty { top: 180px; right: 20px; }
+
+        .best-practices {
+            background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .practice-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .practice-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .practice-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .practice-icon {
+            color: var(--success-color);
+            font-size: 1.5em;
+            margin-top: 5px;
+        }
+
+        .footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .subtitle {
+                font-size: 1.2em;
+            }
+
+            .wheel-container {
+                width: 350px;
+                height: 350px;
+            }
+
+            .center-domain {
+                width: 90px;
+                height: 90px;
+                font-size: 0.9em;
+            }
+
+            .outer-domain {
+                width: 100px;
+                font-size: 0.85em;
+                padding: 10px;
+            }
+
+            .cycle-step::after {
+                display: none;
+            }
+
+            .cycle-container {
+                flex-direction: column;
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .definition-box {
+            background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border-left: 5px solid var(--warning-color);
+        }
+
+        .definition-box h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .smart-criteria {
+            background: linear-gradient(135deg, #e9d5ff 0%, #d8b4fe 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        .smart-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .smart-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--purple-color);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .chart-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .mini-chart {
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            padding: 10px;
+        }
+
+        .chart-bar {
+            width: 30px;
+            background: var(--secondary-color);
+            border-radius: 3px 3px 0 0;
+            transition: all 0.3s ease;
+        }
+
+        .chart-bar:hover {
+            background: var(--accent-color);
+            transform: scaleY(1.1);
+        }
+    </style>
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="fade-in">
+            <h1><i class="fas fa-chart-line"></i> PMBOK Guide 7th Edition</h1>
+            <p class="subtitle">Measurement Performance Domain (Performance Domain 7)</p>
+        </header>
+
+        <section class="domain-overview fade-in">
+            <h2><i class="fas fa-info-circle"></i> Domain Overview</h2>
+            <p>The Measurement Performance Domain addresses activities and functions associated with assessing project performance and taking appropriate actions to maintain acceptable performance. This domain is the companion to the Delivery Domain and focuses on the systematic processes and methodologies used to assess, monitor, and enhance project performance throughout its lifecycle. It emphasizes establishing clear, quantifiable metrics that align with project objectives, enabling project managers and stakeholders to make informed decisions based on empirical data.</p>
+        </section>
+
+        <section class="section fade-in">
+            <div class="section-header">
+                <i class="fas fa-bullseye"></i> Key Outcomes of Effective Measurement
+            </div>
+            <div class="section-content">
+                <div class="outcomes-grid">
+                    <div class="outcome-card">
+                        <h3><i class="fas fa-eye"></i> Reliable Understanding</h3>
+                        <p>A reliable understanding of the status of the project through comprehensive data collection and analysis.</p>
+                    </div>
+                    <div class="outcome-card">
+                        <h3><i class="fas fa-database"></i> Actionable Data</h3>
+                        <p>Actionable data to facilitate decision making by providing timely, accurate, and relevant performance information.</p>
+                    </div>
+                    <div class="outcome-card">
+                        <h3><i class="fas fa-cogs"></i> Timely Actions</h3>
+                        <p>Timely and appropriate actions to keep project performance on track through proactive monitoring and intervention.</p>
+                    </div>
+                    <div class="outcome-card">
+                        <h3><i class="fas fa-trophy"></i> Value Achievement</h3>
+                        <p>Achieving targets and generating business value by making informed and timely decisions based on reliable forecasts and evaluations.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section fade-in">
+            <div class="section-header">
+                <i class="fas fa-tools"></i> Core Components of Measurement Performance
+            </div>
+            <div class="section-content">
+                <div class="components-grid">
+                    <div class="component-card">
+                        <h4><i class="fas fa-tachometer-alt"></i> Establishing Effective Measures</h4>
+                        <p>Creating Key Performance Indicators (KPIs) that provide the right information to the people who need it, in a timely manner. Effective measures inform, create accountability, and give the basis for robust decision-making.</p>
+                    </div>
+                    <div class="component-card">
+                        <h4><i class="fas fa-list-check"></i> What to Measure</h4>
+                        <p>Identifying critical areas including delivery metrics, baseline performance, resources, business value, stakeholders, and forecasts to ensure comprehensive project monitoring.</p>
+                    </div>
+                    <div class="component-card">
+                        <h4><i class="fas fa-chart-bar"></i> Presenting Information</h4>
+                        <p>Using dashboards, information radiators, and visual controls like burndown/burnup charts and Kanban boards to make performance data accessible and understandable.</p>
+                    </div>
+                    <div class="component-card">
+                        <h4><i class="fas fa-exclamation-triangle"></i> Measurement Pitfalls</h4>
+                        <p>Avoiding common traps such as the Hawthorne Effect, vanity metrics, demoralization, misuse of metrics, confirmation bias, and confusing correlation with causation.</p>
+                    </div>
+                    <div class="component-card">
+                        <h4><i class="fas fa-wrench"></i> Troubleshooting Performance</h4>
+                        <p>Using upper and lower variance bounds to indicate acceptable or unacceptable deviations from the plan and implementing corrective actions when needed.</p>
+                    </div>
+                    <div class="component-card">
+                        <h4><i class="fas fa-graduation-cap"></i> Growing and Improving</h4>
+                        <p>Using measurement data as the basis for improving processes and efficiency through retrospectives and lessons learned reviews.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="measurement-cycle fade-in">
+            <h2 style="color: var(--primary-color); margin-bottom: 20px;">
+                <i class="fas fa-sync-alt"></i> Measurement Performance Cycle
+            </h2>
+            <div class="cycle-container">
+                <div class="cycle-step">
+                    <h4><i class="fas fa-bullseye"></i> Identify Metrics</h4>
+                    <p>Determine the KPIs critical to project success</p>
+                </div>
+                <div class="cycle-step">
+                    <h4><i class="fas fa-ruler"></i> Set Baselines</h4>
+                    <p>Establish performance baselines for comparison</p>
+                </div>
+                <div class="cycle-step">
+                    <h4><i class="fas fa-download"></i> Collect Data</h4>
+                    <p>Gather regular performance measurements</p>
+                </div>
+                <div class="cycle-step">
+                    <h4><i class="fas fa-chart-line"></i> Analyze Performance</h4>
+                    <p>Compare actual with planned performance</p>
+                </div>
+                <div class="cycle-step">
+                    <h4><i class="fas fa-hammer"></i> Take Actions</h4>
+                    <p>Implement corrective measures as needed</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="metrics-showcase fade-in">
+            <h3 style="color: var(--primary-color); text-align: center; margin-bottom: 20px;">
+                <i class="fas fa-chart-pie"></i> Key Measurement Areas
+            </h3>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon"><i class="fas fa-truck"></i></div>
+                    <div class="metric-title">Delivery Metrics</div>
+                    <div class="metric-description">Focus on quality standards, compliance, and meeting stakeholder requirements for deliverables.</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon"><i class="fas fa-tachometer-alt"></i></div>
+                    <div class="metric-title">Flow Efficiency</div>
+                    <div class="metric-description">Measure Work in Progress, lead and cycle times, queue and batch sizes, and overall efficiency.</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon"><i class="fas fa-chart-area"></i></div>
+                    <div class="metric-title">Baseline Performance</div>
+                    <div class="metric-description">Track progress against established baselines using Earned Value Management and variance analysis.</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon"><i class="fas fa-users"></i></div>
+                    <div class="metric-title">Resources</div>
+                    <div class="metric-description">Compare actual versus planned resource utilization and costs to optimize resource management.</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon"><i class="fas fa-coins"></i></div>
+                    <div class="metric-title">Business Value</div>
+                    <div class="metric-description">Evaluate cost-benefit ratio, ROI, NPV, and other financial metrics to assess value creation.</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon"><i class="fas fa-smile"></i></div>
+                    <div class="metric-title">Stakeholders</div>
+                    <div class="metric-description">Monitor Net Promoter Score, team morale, turnover rates, and stakeholder satisfaction levels.</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="evm-section fade-in">
+            <h2 style="color: var(--primary-color); text-align: center; margin-bottom: 20px;">
+                <i class="fas fa-calculator"></i> Earned Value Management (EVM) Metrics
+            </h2>
+            <div class="evm-container">
+                <div class="evm-metric">
+                    <h4 style="color: var(--primary-color);">Schedule Performance Index</h4>
+                    <div class="evm-formula">SPI = EV / PV</div>
+                    <div class="widget-value">0.95</div>
+                    <div class="evm-interpretation">Behind schedule</div>
+                </div>
+                <div class="evm-metric">
+                    <h4 style="color: var(--primary-color);">Cost Performance Index</h4>
+                    <div class="evm-formula">CPI = EV / AC</div>
+                    <div class="widget-value">1.10</div>
+                    <div class="evm-interpretation">Under budget</div>
+                </div>
+                <div class="evm-metric">
+                    <h4 style="color: var(--primary-color);">Estimate at Completion</h4>
+                    <div class="evm-formula">EAC = BAC / CPI</div>
+                    <div class="widget-value">$1.82M</div>
+                    <div class="evm-interpretation">Projected total cost</div>
+                </div>
+                <div class="evm-metric">
+                    <h4 style="color: var(--primary-color);">Variance at Completion</h4>
+                    <div class="evm-formula">VAC = BAC - EAC</div>
+                    <div class="widget-value">+$180K</div>
+                    <div class="evm-interpretation">Cost savings expected</div>
+                </div>
+            </div>
+        </section>
+
+        <div class="definition-box fade-in">
+            <h4><i class="fas fa-book"></i> Key Definitions</h4>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 15px;">
+                <div>
+                    <strong style="color: var(--primary-color);">Metric:</strong>
+                    <p>A description of a project or product attribute and how to measure it.</p>
+                </div>
+                <div>
+                    <strong style="color: var(--primary-color);">Baseline:</strong>
+                    <p>The approved version of a work product used as a basis for comparison to actual results.</p>
+                </div>
+                <div>
+                    <strong style="color: var(--primary-color);">Dashboard:</strong>
+                    <p>A set of charts and graphs showing progress or performance against important project measures.</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="smart-criteria fade-in">
+            <h3 style="color: var(--purple-color); text-align: center; margin-bottom: 20px;">
+                <i class="fas fa-check-circle"></i> SMART Criteria for Effective Metrics
+            </h3>
+            <div class="smart-list">
+                <div class="smart-item">
+                    <i class="fas fa-target"></i><br>
+                    Specific<br>
+                    <small>Clearly defined</small>
+                </div>
+                <div class="smart-item">
+                    <i class="fas fa-ruler"></i><br>
+                    Measurable<br>
+                    <small>Quantifiable</small>
+                </div>
+                <div class="smart-item">
+                    <i class="fas fa-flag-checkered"></i><br>
+                    Achievable<br>
+                    <small>Realistic goals</small>
+                </div>
+                <div class="smart-item">
+                    <i class="fas fa-link"></i><br>
+                    Relevant<br>
+                    <small>Aligned with objectives</small>
+                </div>
+                <div class="smart-item">
+                    <i class="fas fa-clock"></i><br>
+                    Time-bound<br>
+                    <small>Time-specific</small>
+                </div>
+            </div>
+        </section>
+
+        <section class="dashboard-demo fade-in">
+            <h3 style="color: var(--primary-color); text-align: center; margin-bottom: 20px;">
+                <i class="fas fa-desktop"></i> Performance Dashboard Example
+            </h3>
+            <div class="dashboard-grid">
+                <div class="dashboard-widget">
+                    <div class="widget-header">
+                        <span class="widget-title">Schedule Performance</span>
+                        <i class="fas fa-calendar-alt" style="color: var(--warning-color);"></i>
+                    </div>
+                    <div class="widget-value">SPI: 0.95</div>
+                    <div class="widget-trend trend-down">
+                        <i class="fas fa-arrow-down"></i>
+                        <span>5% behind schedule</span>
+                    </div>
+                </div>
+                <div class="dashboard-widget">
+                    <div class="widget-header">
+                        <span class="widget-title">Cost Performance</span>
+                        <i class="fas fa-dollar-sign" style="color: var(--success-color);"></i>
+                    </div>
+                    <div class="widget-value">CPI: 1.10</div>
+                    <div class="widget-trend trend-up">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>10% under budget</span>
+                    </div>
+                </div>
+                <div class="dashboard-widget">
+                    <div class="widget-header">
+                        <span class="widget-title">Quality Metrics</span>
+                        <i class="fas fa-gem" style="color: var(--secondary-color);"></i>
+                    </div>
+                    <div class="widget-value">98.5%</div>
+                    <div class="widget-trend trend-up">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>Defect rate decreasing</span>
+                    </div>
+                </div>
+                <div class="dashboard-widget">
+                    <div class="widget-header">
+                        <span class="widget-title">Team Velocity</span>
+                        <i class="fas fa-tachometer-alt" style="color: var(--accent-color);"></i>
+                    </div>
+                    <div class="widget-value">42 pts</div>
+                    <div class="widget-trend trend-up">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>8% increase</span>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-container">
+                <h4 style="color: var(--primary-color); margin-bottom: 15px;">Performance Trend Analysis</h4>
+                <div class="mini-chart">
+                    <div class="chart-bar" style="height: 60%;"></div>
+                    <div class="chart-bar" style="height: 75%;"></div>
+                    <div class="chart-bar" style="height: 85%;"></div>
+                    <div class="chart-bar" style="height: 70%;"></div>
+                    <div class="chart-bar" style="height: 90%;"></div>
+                    <div class="chart-bar" style="height: 95%;"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="pitfalls-section fade-in">
+            <h2 style="color: var(--danger-color); text-align: center; margin-bottom: 20px;">
+                <i class="fas fa-exclamation-triangle"></i> Common Measurement Pitfalls
+            </h2>
+            <div class="pitfalls-grid">
+                <div class="pitfall-card">
+                    <h4><i class="fas fa-eye"></i> Hawthorne Effect</h4>
+                    <p>People respond to attention and measurement, often masking the true effects of specific actions or interventions.</p>
+                </div>
+                <div class="pitfall-card">
+                    <h4><i class="fas fa-star"></i> Vanity Metrics</h4>
+                    <p>Measuring what makes you feel good rather than what provides useful information for decision-making.</p>
+                </div>
+                <div class="pitfall-card">
+                    <h4><i class="fas fa-frown"></i> Demoralization</h4>
+                    <p>The negative impact of measuring against goals that team members believe are unachievable.</p>
+                </div>
+                <div class="pitfall-card">
+                    <h4><i class="fas fa-times-circle"></i> Misuse of Metrics</h4>
+                    <p>Using metrics for purposes they weren't designed for or interpreting them in inappropriate contexts.</p>
+                </div>
+                <div class="pitfall-card">
+                    <h4><i class="fas fa-balance-scale"></i> Confirmation Bias</h4>
+                    <p>Seeing what you expect to see in the data and overlooking information that contradicts your expectations.</p>
+                </div>
+                <div class="pitfall-card">
+                    <h4><i class="fas fa-link"></i> Correlation vs. Causation</h4>
+                    <p>Assuming that because two events occur together, one causes the other without proper analysis.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section fade-in">
+            <div class="section-header">
+                <i class="fas fa-network-wired"></i> Interactions with Other Performance Domains
+            </div>
+            <div class="section-content">
+                <div class="interaction-diagram">
+                    <h3 style="color: var(--primary-color); margin-bottom: 30px;">
+                        Measurement Domain's Role in the Performance Network
+                    </h3>
+                    <div class="domain-wheel">
+                        <div class="wheel-container">
+                            <div class="center-domain pulse">
+                                Measurement
+                            </div>
+                            <div class="outer-domain domain-stakeholder">
+                                Stakeholder
+                            </div>
+                            <div class="outer-domain domain-team">
+                                Team
+                            </div>
+                            <div class="outer-domain domain-approach">
+                                Development Approach
+                            </div>
+                            <div class="outer-domain domain-planning">
+                                Planning
+                            </div>
+                            <div class="outer-domain domain-work">
+                                Project Work
+                            </div>
+                            <div class="outer-domain domain-delivery">
+                                Delivery
+                            </div>
+                            <div class="outer-domain domain-uncertainty">
+                                Uncertainty
+                            </div>
+                        </div>
+                    </div>
+                    <p style="margin-top: 30px; line-height: 1.8;">
+                        The Measurement Performance Domain has strong connections with the Planning Domain (establishing metrics and baselines) 
+                        and the Delivery Domain (evaluating delivery performance). It also interacts significantly with Team Performance 
+                        (measuring team effectiveness), Stakeholder Performance (assessing satisfaction), and Project Work (monitoring work processes).
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="best-practices fade-in">
+            <h2 style="color: var(--primary-color); text-align: center; margin-bottom: 20px;">
+                <i class="fas fa-star"></i> Best Practices for Measurement Performance
+            </h2>
+            <div class="practice-list">
+                <div class="practice-item">
+                    <div class="practice-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <div>
+                        <h4>Align Metrics with Objectives</h4>
+                        <p>Ensure all measurements directly support project goals and stakeholder value creation.</p>
+                    </div>
+                </div>
+                <div class="practice-item">
+                    <div class="practice-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div>
+                        <h4>Use Leading and Lagging Indicators</h4>
+                        <p>Combine predictive measures with outcome-based metrics for comprehensive performance view.</p>
+                    </div>
+                </div>
+                <div class="practice-item">
+                    <div class="practice-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <div>
+                        <h4>Establish Regular Review Cycles</h4>
+                        <p>Implement consistent measurement intervals and review processes for timely decision-making.</p>
+                    </div>
+                </div>
+                <div class="practice-item">
+                    <div class="practice-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div>
+                        <h4>Involve the Team in Measurement</h4>
+                        <p>Engage team members in defining and tracking metrics to increase ownership and accuracy.</p>
+                    </div>
+                </div>
+                <div class="practice-item">
+                    <div class="practice-icon">
+                        <i class="fas fa-desktop"></i>
+                    </div>
+                    <div>
+                        <h4>Visualize Performance Data</h4>
+                        <p>Use dashboards and information radiators to make metrics accessible and understandable.</p>
+                    </div>
+                </div>
+                <div class="practice-item">
+                    <div class="practice-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div>
+                        <h4>Learn from Measurement Data</h4>
+                        <p>Use performance insights for continuous improvement and lessons learned integration.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer fade-in">
+            <h3 style="margin-bottom: 15px;">
+                <i class="fas fa-book"></i> PMBOK Guide 7th Edition
+            </h3>
+            <p>The Measurement Performance Domain provides the framework for monitoring, controlling, and optimizing project performance through systematic data collection, analysis, and action. It enables project managers to maintain reliable understanding of project status, facilitate data-driven decisions, and ensure successful delivery of business value.</p>
+            <p style="margin-top: 20px; font-size: 0.9em; opacity: 0.8;">
+                Based on PMBOK® Guide Seventh Edition - Project Management Institute
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Add interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate metric values on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.section, .metric-card, .component-card').forEach(section => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(30px)';
+                section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(section);
+            });
+
+            // Interactive dashboard widgets
+            const widgets = document.querySelectorAll('.dashboard-widget');
+            widgets.forEach(widget => {
+                widget.addEventListener('click', function() {
+                    this.style.transform = 'scale(1.05)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 200);
+                });
+            });
+
+            // Animate EVM metrics
+            const evmMetrics = document.querySelectorAll('.evm-metric');
+            evmMetrics.forEach((metric, index) => {
+                setTimeout(() => {
+                    metric.classList.add('pulse');
+                    setTimeout(() => {
+                        metric.classList.remove('pulse');
+                    }, 2000);
+                }, index * 500);
+            });
+
+            // Interactive chart bars
+            const chartBars = document.querySelectorAll('.chart-bar');
+            chartBars.forEach((bar, index) => {
+                bar.style.height = '0%';
+                setTimeout(() => {
+                    bar.style.height = bar.getAttribute('style').match(/height: (\d+%)/)[1];
+                    bar.style.transition = 'height 0.5s ease';
+                }, 1000 + index * 100);
+            });
+
+            // Domain wheel interactions
+            const domains = document.querySelectorAll('.outer-domain');
+            domains.forEach(domain => {
+                domain.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.1) rotate(5deg)';
+                });
+                domain.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
+                domain.style.cursor = 'pointer';
+            });
+
+            // Add click interactions to SMART items
+            const smartItems = document.querySelectorAll('.smart-item');
+            smartItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    this.style.transform = 'scale(1.1)';
+                    this.style.background = 'linear-gradient(135deg, #c084fc 0%, #9333ea 100%)';
+                    this.style.color = 'white';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                        this.style.background = 'white';
+                        this.style.color = 'var(--purple-color)';
+                    }, 300);
+                });
+            });
+
+            // Cycle step animations
+            const cycleSteps = document.querySelectorAll('.cycle-step');
+            cycleSteps.forEach((step, index) => {
+                step.style.opacity = '0';
+                step.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    step.style.opacity = '1';
+                    step.style.transform = 'translateY(0)';
+                    step.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                }, 2000 + index * 200);
+            });
+        });
+    </script>
+</body>
+</html>

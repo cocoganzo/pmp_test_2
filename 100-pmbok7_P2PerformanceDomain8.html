@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PMBOK Guide 7th Edition - Uncertainty Performance Domain (Performance Domain 8)</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #3b82f6;
+            --accent-color: #60a5fa;
+            --light-color: #dbeafe;
+            --dark-color: #1e293b;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --purple-color: #8b5cf6;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-4: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            --gradient-5: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            --gradient-6: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: var(--gradient-1);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(20px, 20px); }
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        .domain-overview {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .domain-overview h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .domain-overview p {
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+
+        .section {
+            background: white;
+            margin-bottom: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-header {
+            background: var(--gradient-2);
+            color: white;
+            padding: 25px 30px;
+            font-size: 1.8em;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-content {
+            padding: 30px;
+        }
+
+        .vuca-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .vuca-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            transform: translateY(0);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .vuca-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .vuca-card:hover::before {
+            left: 100%;
+        }
+
+        .vuca-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .vuca-card h3 {
+            font-size: 2em;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .vuca-card p {
+            line-height: 1.6;
+            opacity: 0.95;
+            font-size: 1.05em;
+        }
+
+        .vuca-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .uncertainty-cycle {
+            background: var(--gradient-4);
+            padding: 40px;
+            border-radius: 15px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .cycle-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .cycle-step {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            flex: 1;
+            min-width: 180px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .cycle-step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .cycle-step::after {
+            content: '→';
+            position: absolute;
+            right: -25px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2em;
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        .cycle-step:last-child::after {
+            display: none;
+        }
+
+        .cycle-step h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .cycle-step p {
+            font-size: 0.95em;
+            color: var(--dark-color);
+        }
+
+        .risk-approaches {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .approaches-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .approach-card {
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid var(--accent-color);
+        }
+
+        .approach-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .approach-icon {
+            font-size: 2.5em;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+
+        .approach-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .approach-description {
+            font-size: 0.95em;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        .uncertainty-types {
+            background: var(--gradient-5);
+            padding: 40px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .types-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .type-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .type-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .type-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2em;
+        }
+
+        .type-card p {
+            line-height: 1.6;
+            color: var(--dark-color);
+        }
+
+        .emv-calculator {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .calculator-demo {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 20px;
+            border: 2px solid var(--accent-color);
+        }
+
+        .formula-display {
+            background: var(--light-color);
+            border: 2px solid var(--secondary-color);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .calculation-example {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .calc-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .response-strategies {
+            background: var(--gradient-6);
+            padding: 40px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .strategies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .strategy-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .strategy-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .strategy-card h4 {
+            color: var(--purple-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .interaction-diagram {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .domain-wheel {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 40px 0;
+            position: relative;
+        }
+
+        .wheel-container {
+            position: relative;
+            width: 500px;
+            height: 500px;
+        }
+
+        .center-domain {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--gradient-1);
+            color: white;
+            padding: 20px;
+            border-radius: 50%;
+            width: 120px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: bold;
+            z-index: 10;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .outer-domain {
+            position: absolute;
+            background: var(--gradient-3);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            width: 140px;
+            text-align: center;
+            font-weight: 600;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .outer-domain:hover {
+            transform: scale(1.1);
+            z-index: 5;
+        }
+
+        .domain-stakeholder { top: 20px; left: 180px; }
+        .domain-team { top: 100px; right: 40px; }
+        .domain-approach { bottom: 100px; right: 40px; }
+        .domain-planning { bottom: 20px; left: 180px; }
+        .domain-work { bottom: 100px; left: 40px; }
+        .domain-delivery { top: 100px; left: 40px; }
+        .domain-measurement { top: 180px; right: 20px; }
+
+        .best-practices {
+            background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .practice-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .practice-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .practice-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .practice-icon {
+            color: var(--success-color);
+            font-size: 1.5em;
+            margin-top: 5px;
+        }
+
+        .footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .subtitle {
+                font-size: 1.2em;
+            }
+
+            .wheel-container {
+                width: 350px;
+                height: 350px;
+            }
+
+            .center-domain {
+                width: 90px;
+                height: 90px;
+                font-size: 0.9em;
+            }
+
+            .outer-domain {
+                width: 100px;
+                font-size: 0.85em;
+                padding: 10px;
+            }
+
+            .cycle-step::after {
+                display: none;
+            }
+
+            .cycle-container {
+                flex-direction: column;
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .risk-opportunity {
+            background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border-left: 5px solid var(--warning-color);
+        }
+
+        .risk-opportunity h4 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .risk-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .risk-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .risk-item h5 {
+            color: var(--danger-color);
+            margin-bottom: 10px;
+        }
+
+        .opportunity-item h5 {
+            color: var(--success-color);
+            margin-bottom: 10px;
+        }
+    </style>
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="fade-in">
+            <h1><i class="fas fa-question-circle"></i> PMBOK Guide 7th Edition</h1>
+            <p class="subtitle">Uncertainty Performance Domain (Performance Domain 8)</p>
+        </header>
+
+        <section class="domain-overview fade-in">
+            <h2><i class="fas fa-info-circle"></i> Domain Overview</h2>
+            <p>The Uncertainty Performance Domain addresses activities and functions associated with risk and uncertainty. Projects exist in environments with varying degrees of uncertainty, and uncertainty presents threats and opportunities that project teams explore and assess and then decide how to handle. Uncertainty, in the broadest sense, is a state of not knowing or unpredictability. This domain emphasizes proactive management of uncertainties to enhance decision-making and increase the likelihood of project success.</p>
+        </section>
+
+        <section class="section fade-in">
+            <div class="section-header">
+                <i class="fas fa-globe-americas"></i> Understanding VUCA Framework
+            </div>
+            <div class="section-content">
+                <div class="vuca-container">
+                    <div class="vuca-card">
+                        <div class="vuca-icon"><i class="fas fa-bolt"></i></div>
+                        <h3>Volatility</h3>
+                        <p>The dynamic rate of change. As the pace of our world increases, what we need to do to be effective in it is constantly changing.</p>
+                    </div>
+                    <div class="vuca-card">
+                        <div class="vuca-icon"><i class="fas fa-cloud"></i></div>
+                        <h3>Uncertainty</h3>
+                        <p>The lack of predictability and information. It's the "fog of war" we face when clarity on what to do is rarely available.</p>
+                    </div>
+                    <div class="vuca-card">
+                        <div class="vuca-icon"><i class="fas fa-project-diagram"></i></div>
+                        <h3>Complexity</h3>
+                        <p>Interdependent systems that do not exhibit clear cause and effect. Your company, clients, and competitors comprise a complex interacting system.</p>
+                    </div>
+                    <div class="vuca-card">
+                        <div class="vuca-icon"><i class="fas fa-eye-slash"></i></div>
+                        <h3>Ambiguity</h3>
+                        <p>The challenge we have in understanding and assessing reality. It's hard to know what is going on and what we need to do to improve it.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="uncertainty-cycle fade-in">
+            <h2 style="color: var(--primary-color); margin-bottom: 20px;">
+                <i class="fas fa-sync-alt"></i> Uncertainty Management Process
+            </h2>
+            <div class="cycle-container">
+                <div class="cycle-step">
+                    <h4><i class="fas fa-search"></i> Identification</h4>
+                    <p>Recognize potential uncertainties that may affect the project</p>
+                </div>
+                <div class="cycle-step">
+                    <h4><i class="fas fa-chart-line"></i> Assessment</h4>
+                    <p>Evaluate the impact and likelihood of each uncertainty</p>
+                </div>
+                <div class="cycle-step">
+                    <h4><i class="fas fa-lightbulb"></i> Planning</h4>
+                    <p>Develop strategies to mitigate or leverage uncertainties</p>
+                </div>
+                <div class="cycle-step">
+                    <h4><i class="fas fa-cogs"></i> Implementation</h4>
+                    <p>Execute plans and monitor ongoing uncertainties</p>
+                </div>
+                <div class="cycle-step">
+                    <h4><i class="fas fa-adjust"></i> Adaptation</h4>
+                    <p>Adjust strategies as new information becomes available</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="risk-approaches fade-in">
+            <h3 style="color: var(--primary-color); text-align: center; margin-bottom: 20px;">
+                <i class="fas fa-shield-alt"></i> Risk Management Approaches
+            </h3>
+            <div class="approaches-grid">
+                <div class="approach-card">
+                    <div class="approach-icon"><i class="fas fa-microscope"></i></div>
+                    <div class="approach-title">Risk Identification</div>
+                    <div class="approach-description">Systematic process of identifying potential risks that could affect project objectives</div>
+                </div>
+                <div class="approach-card">
+                    <div class="approach-icon"><i class="fas fa-calculator"></i></div>
+                    <div class="approach-title">Qualitative Analysis</div>
+                    <div class="approach-description">Prioritizing risks based on probability and impact using expert judgment</div>
+                </div>
+                <div class="approach-card">
+                    <div class="approach-icon"><i class="fas fa-chart-bar"></i></div>
+                    <div class="approach-title">Quantitative Analysis</div>
+                    <div class="approach-description">Numerically analyzing risks using EMV, Monte Carlo simulations</div>
+                </div>
+                <div class="approach-card">
+                    <div class="approach-icon"><i class="fas fa-tools"></i></div>
+                    <div class="approach-title">Response Planning</div>
+                    <div class="approach-description">Developing strategies to address threats and exploit opportunities</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section fade-in">
+            <div class="section-header">
+                <i class="fas fa-random"></i> Types of Uncertainty
+            </div>
+            <div class="section-content">
+                <div class="uncertainty-types">
+                    <div class="types-container">
+                        <div class="type-card">
+                            <h4><i class="fas fa-exclamation-triangle"></i> Risk</h4>
+                            <p>Uncertainty associated with not knowing future events that could negatively impact project objectives. These are potential threats that require mitigation strategies.</p>
+                        </div>
+                        <div class="type-card">
+                            <h4><i class="fas fa-question-circle"></i> Ambiguity</h4>
+                            <p>Uncertainty associated with not being aware of current or future conditions. This lack of clarity can lead to misunderstandings and poor decision-making.</p>
+                        </div>
+                        <div class="type-card">
+                            <h4><i class="fas fa-network-wired"></i> Complexity</h4>
+                            <p>Uncertainty associated with dynamic systems with unpredictable outcomes. Complex interactions between project elements create emergent behaviors.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="emv-calculator fade-in">
+            <h3 style="color: var(--primary-color); text-align: center; margin-bottom: 20px;">
+                <i class="fas fa-coins"></i> Expected Monetary Value (EMV) Analysis
+            </h3>
+            <div class="calculator-demo">
+                <div class="formula-display">
+                    EMV = Probability × Impact
+                </div>
+                <div class="calculation-example">
+                    <div class="calc-item">
+                        <h4 style="color: var(--primary-color);">Risk Example</h4>
+                        <p><strong>Probability:</strong> 25%</p>
+                        <p><strong>Impact:</strong> $40,000</p>
+                        <p><strong>EMV:</strong> $10,000</p>
+                    </div>
+                    <div class="calc-item">
+                        <h4 style="color: var(--primary-color);">Opportunity Example</h4>
+                        <p><strong>Probability:</strong> 30%</p>
+                        <p><strong>Benefit:</strong> $50,000</p>
+                        <p><strong>EMV:</strong> $15,000</p>
+                    </div>
+                    <div class="calc-item">
+                        <h4 style="color: var(--primary-color);">Total EMV</h4>
+                        <p><strong>Net EMV:</strong> $5,000</p>
+                        <p><strong>Decision:</strong> Proceed</p>
+                        <p><strong>Confidence:</strong> Moderate</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="risk-opportunity fade-in">
+            <h4><i class="fas fa-balance-scale"></i> Balancing Threats and Opportunities</h4>
+            <p>Uncertainty management involves both addressing threats and exploiting opportunities. A balanced approach considers both sides of uncertainty to maximize project value.</p>
+            <div class="risk-grid">
+                <div class="risk-item">
+                    <h5><i class="fas fa-shield-alt"></i> Threat Mitigation</h5>
+                    <p>Avoid, Transfer, Mitigate, Accept</p>
+                </div>
+                <div class="risk-item">
+                    <h5><i class="fas fa-rocket"></i> Opportunity Enhancement</h5>
+                    <p>Exploit, Share, Enhance, Accept</p>
+                </div>
+                <div class="risk-item">
+                    <h5><i class="fas fa-umbrella"></i> Contingency Planning</h5>
+                    <p>Reserve time and budget for known risks</p>
+                </div>
+                <div class="risk-item">
+                    <h5><i class="fas fa-lightbulb"></i> Adaptive Strategies</h5>
+                    <p>Iterative approaches for uncertain environments</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="response-strategies fade-in">
+            <h2 style="color: var(--primary-color); text-align: center; margin-bottom: 20px;">
+                <i class="fas fa-chess"></i> Risk Response Strategies
+            </h2>
+            <div class="strategies-grid">
+                <div class="strategy-card">
+                    <h4><i class="fas fa-ban"></i> Avoid</h4>
+                    <p>Eliminate the threat by changing project plan or approach</p>
+                </div>
+                <div class="strategy-card">
+                    <h4><i class="fas fa-exchange-alt"></i> Transfer</h4>
+                    <p>Shift impact to third party through insurance or contracts</p>
+                </div>
+                <div class="strategy-card">
+                    <h4><i class="fas fa-compress-alt"></i> Mitigate</h4>
+                    <p>Reduce probability or impact through preventive actions</p>
+                </div>
+                <div class="strategy-card">
+                    <h4><i class="fas fa-check"></i> Accept</h4>
+                    <p>Acknowledge threat and deal with it if it occurs</p>
+                </div>
+                <div class="strategy-card">
+                    <h4><i class="fas fa-star"></i> Exploit</h4>
+                    <p>Ensure opportunity occurs by allocating resources</p>
+                </div>
+                <div class="strategy-card">
+                    <h4><i class="fas fa-share-alt"></i> Share</h4>
+                    <p>Allocate ownership to third party for mutual benefit</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section fade-in">
+            <div class="section-header">
+                <i class="fas fa-tools"></i> Techniques for Managing Uncertainty
+            </div>
+            <div class="section-content">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                    <div style="background: var(--light-color); padding: 25px; border-radius: 12px; border-left: 4px solid var(--secondary-color);">
+                        <h4 style="color: var(--primary-color); margin-bottom: 15px;">
+                            <i class="fas fa-th-large"></i> SWOT Analysis
+                        </h4>
+                        <p>Structured assessment of Strengths, Weaknesses, Opportunities, and Threats to provide comprehensive understanding of project uncertainties.</p>
+                    </div>
+                    <div style="background: var(--light-color); padding: 25px; border-radius: 12px; border-left: 4px solid var(--secondary-color);">
+                        <h4 style="color: var(--primary-color); margin-bottom: 15px;">
+                            <i class="fas fa-dice"></i> Monte Carlo Simulations
+                        </h4>
+                        <p>Computational technique using random sampling to model probability distributions and understand potential project outcomes.</p>
+                    </div>
+                    <div style="background: var(--light-color); padding: 25px; border-radius: 12px; border-left: 4px solid var(--secondary-color);">
+                        <h4 style="color: var(--primary-color); margin-bottom: 15px;">
+                            <i class="fas fa-map"></i> Scenario Planning
+                        </h4>
+                        <p>Developing multiple future scenarios to test project resilience and prepare contingency strategies for different outcomes.</p>
+                    </div>
+                    <div style="background: var(--light-color); padding: 25px; border-radius: 12px; border-left: 4px solid var(--secondary-color);">
+                        <h4 style="color: var(--primary-color); margin-bottom: 15px;">
+                            <i class="fas fa-sync"></i> Iterative Development
+                        </h4>
+                        <p>Agile approaches that allow for continuous adaptation based on feedback and changing circumstances in uncertain environments.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section fade-in">
+            <div class="section-header">
+                <i class="fas fa-network-wired"></i> Interactions with Other Performance Domains
+            </div>
+            <div class="section-content">
+                <div class="interaction-diagram">
+                    <h3 style="color: var(--primary-color); margin-bottom: 30px;">
+                        Uncertainty Domain's Role in the Performance Network
+                    </h3>
+                    <div class="domain-wheel">
+                        <div class="wheel-container">
+                            <div class="center-domain pulse">
+                                Uncertainty
+                            </div>
+                            <div class="outer-domain domain-stakeholder">
+                                Stakeholder
+                            </div>
+                            <div class="outer-domain domain-team">
+                                Team
+                            </div>
+                            <div class="outer-domain domain-approach">
+                                Development Approach
+                            </div>
+                            <div class="outer-domain domain-planning">
+                                Planning
+                            </div>
+                            <div class="outer-domain domain-work">
+                                Project Work
+                            </div>
+                            <div class="outer-domain domain-delivery">
+                                Delivery
+                            </div>
+                            <div class="outer-domain domain-measurement">
+                                Measurement
+                            </div>
+                        </div>
+                    </div>
+                    <p style="margin-top: 30px; line-height: 1.8;">
+                        The Uncertainty Performance Domain interacts with all other domains, influencing project decisions and approaches. 
+                        It affects Planning (contingency planning), Development Approach (choosing predictive vs. adaptive), 
+                        Team (risk awareness and training), Stakeholder (risk tolerance and communication), 
+                        and all aspects of project execution and delivery.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="best-practices fade-in">
+            <h2 style="color: var(--primary-color); text-align: center; margin-bottom: 20px;">
+                <i class="fas fa-star"></i> Best Practices for Uncertainty Management
+            </h2>
+            <div class="practice-list">
+                <div class="practice-item">
+                    <div class="practice-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <div>
+                        <h4>Proactive Identification</h4>
+                        <p>Continuously scan for potential uncertainties before they become issues. Regular risk reviews and team input are essential.</p>
+                    </div>
+                </div>
+                <div class="practice-item">
+                    <div class="practice-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div>
+                        <h4>Stakeholder Engagement</h4>
+                        <p>Involve stakeholders in risk assessment to understand their perspectives and risk tolerance for better alignment.</p>
+                    </div>
+                </div>
+                <div class="practice-item">
+                    <div class="practice-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div>
+                        <h4>Quantitative Analysis</h4>
+                        <p>Use EMV, sensitivity analysis, and Monte Carlo simulations to prioritize risks based on numerical impact.</p>
+                    </div>
+                </div>
+                <div class="practice-item">
+                    <div class="practice-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div>
+                        <h4>Balanced Response Strategy</h4>
+                        <p>Address both threats and opportunities. Don't focus solely on negative risks - positive uncertainties create value.</p>
+                    </div>
+                </div>
+                <div class="practice-item">
+                    <div class="practice-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <div>
+                        <h4>Adaptive Planning</h4>
+                        <p>Use iterative approaches and flexible planning methods to respond to changing uncertainties throughout the project.</p>
+                    </div>
+                </div>
+                <div class="practice-item">
+                    <div class="practice-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div>
+                        <h4>Learning Culture</h4>
+                        <p>Encourage continuous learning from uncertainties to improve risk management capabilities across projects.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer fade-in">
+            <h3 style="margin-bottom: 15px;">
+                <i class="fas fa-book"></i> PMBOK Guide 7th Edition
+            </h3>
+            <p>The Uncertainty Performance Domain provides the framework for navigating the complex, unpredictable environments in which projects operate. By systematically identifying, assessing, and managing uncertainties, project managers can transform threats into opportunities and maintain greater control over project outcomes. This domain fosters a culture of resilience and adaptability, enabling organizations to succeed despite the dynamic and often volatile nature of modern projects.</p>
+            <p style="margin-top: 20px; font-size: 0.9em; opacity: 0.8;">
+                Based on PMBOK® Guide Seventh Edition - Project Management Institute
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Add interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate VUCA cards on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.vuca-card, .approach-card, .strategy-card, .practice-item').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+
+            // Interactive VUCA cards
+            const vucaCards = document.querySelectorAll('.vuca-card');
+            vucaCards.forEach((card, index) => {
+                card.addEventListener('click', function() {
+                    this.style.transform = 'scale(1.05) rotate(2deg)';
+                    setTimeout(() => {
+                        this.style.transform = 'translateY(-8px)';
+                    }, 300);
+                });
+            });
+
+            // Cycle step animations
+            const cycleSteps = document.querySelectorAll('.cycle-step');
+            cycleSteps.forEach((step, index) => {
+                step.style.opacity = '0';
+                step.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    step.style.opacity = '1';
+                    step.style.transform = 'translateY(0)';
+                    step.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                }, 1000 + index * 200);
+            });
+
+            // EMV calculator animation
+            const calcItems = document.querySelectorAll('.calc-item');
+            calcItems.forEach((item, index) => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.1)';
+                    this.style.boxShadow = '0 8px 25px rgba(0, 0, 0, 0.2)';
+                });
+                item.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                    this.style.boxShadow = '0 3px 10px rgba(0, 0, 0, 0.1)';
+                });
+            });
+
+            // Domain wheel interactions
+            const domains = document.querySelectorAll('.outer-domain');
+            domains.forEach(domain => {
+                domain.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.1) rotate(5deg)';
+                });
+                domain.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
+                domain.style.cursor = 'pointer';
+            });
+
+            // Risk/Opportunity cards animation
+            const riskItems = document.querySelectorAll('.risk-item, .opportunity-item');
+            riskItems.forEach((item, index) => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateX(-20px)';
+                setTimeout(() => {
+                    item.style.opacity = '1';
+                    item.style.transform = 'translateX(0)';
+                    item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                }, 1500 + index * 150);
+            });
+
+            // Add hover effects to strategy cards
+            const strategyCards = document.querySelectorAll('.strategy-card');
+            strategyCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const icon = this.querySelector('i');
+                    icon.style.transform = 'scale(1.2) rotate(10deg)';
+                    setTimeout(() => {
+                        icon.style.transform = 'scale(1)';
+                    }, 300);
+                });
+            });
+
+            // Animate formula on hover
+            const formulaDisplay = document.querySelector('.formula-display');
+            if (formulaDisplay) {
+                formulaDisplay.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.05)';
+                    this.style.background = 'linear-gradient(135deg, #bfdbfe 0%, #93c5fd 100%)';
+                });
+                formulaDisplay.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                    this.style.background = 'var(--light-color)';
+                });
+            }
+        });
+    </script>
+</body>
+</html>

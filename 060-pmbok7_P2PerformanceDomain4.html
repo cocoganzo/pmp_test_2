@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PMBOK 7 - Performance Domain 4: Planning</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.05) 10px,
+                rgba(255,255,255,0.05) 20px
+            );
+            animation: slide 20s linear infinite;
+        }
+        
+        @keyframes slide {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+        
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header .subtitle {
+            font-size: 1.5em;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header .domain-number {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 10px 30px;
+            border-radius: 50px;
+            margin-top: 20px;
+            font-size: 1.2em;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .content {
+            padding: 60px 40px;
+        }
+        
+        .intro-section {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(240, 147, 251, 0.3);
+        }
+        
+        .intro-section h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        
+        .intro-section p {
+            font-size: 1.2em;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        
+        .definition-box {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(79, 172, 254, 0.3);
+        }
+        
+        .definition-box h3 {
+            font-size: 2em;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .definition-box p {
+            font-size: 1.3em;
+            line-height: 1.8;
+            text-align: center;
+        }
+        
+        .section-title {
+            font-size: 2.5em;
+            color: #667eea;
+            margin: 50px 0 30px 0;
+            padding-bottom: 15px;
+            border-bottom: 4px solid #667eea;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .emoji {
+            font-size: 1.2em;
+        }
+        
+        .key-concepts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .concept-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .concept-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            border-color: #667eea;
+        }
+        
+        .concept-card h4 {
+            color: #667eea;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+        
+        .concept-card p {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        
+        .concept-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .concept-card ul li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .concept-card ul li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .planning-types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+        
+        .planning-type-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .planning-type-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+        
+        .planning-type-card h4 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+        
+        .level {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .timeframe {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .planning-type-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .planning-type-card ul li {
+            padding: 5px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .planning-type-card ul li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        .wbs-visual {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 40px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(252, 182, 159, 0.3);
+        }
+        
+        .wbs-tree {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .wbs-level {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .wbs-node {
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .wbs-node:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        
+        .level-1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 1.3em;
+            min-width: 200px;
+        }
+        
+        .level-2 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            font-size: 1.1em;
+            min-width: 150px;
+        }
+        
+        .level-3 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            font-size: 1em;
+            min-width: 130px;
+        }
+        
+        .estimation-techniques {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .technique-card {
+            background: white;
+            border: 3px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .technique-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            border-color: #667eea;
+        }
+        
+        .technique-card h4 {
+            color: #667eea;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+        
+        .technique-card ul {
+            list-style: disc;
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+        
+        .formula {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px
+            text-align: center;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin: 15px 0;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .pert-example {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 40px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(168, 237, 234, 0.3);
+        }
+        
+        .pert-example h4 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .pert-inputs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .pert-input {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .pert-input .label {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .pert-input .value {
+            font-size: 2em;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+        
+        .pert-calculation {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .formula-line {
+            padding: 10px;
+            margin: 5px 0;
+            font-size: 1.2em;
+            color: #2c3e50;
+        }
+        
+        .pert-result {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.3);
+        }
+        
+        .risk-matrix {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 40px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(252, 182, 159, 0.3);
+        }
+        
+        .matrix-grid {
+            display: grid;
+            grid-template-columns: 150px repeat(3, 1fr);
+            gap: 10px;
+            margin: 30px 0;
+        }
+        
+        .matrix-cell {
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            font-weight: bold;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .matrix-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 1.1em;
+        }
+        
+        .matrix-label {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 1.1em;
+        }
+        
+        .risk-low {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+            font-size: 1.2em;
+        }
+        
+        .risk-medium {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            color: white;
+            font-size: 1.2em;
+        }
+        
+        .risk-high {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            font-size: 1.2em;
+        }
+        
+        .risk-critical {
+            background: linear-gradient(135deg, #8e44ad 0%, #c0392b 100%);
+            color: white;
+            font-size: 1.2em;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .contract-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+        
+        .contract-card {
+            background: white;
+            border-left: 8px solid;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .contract-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .contract-card h4 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        
+        .risk-indicator {
+            display: inline-block;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .agile-planning-levels {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 40px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(168, 237, 234, 0.3);
+        }
+        
+        .planning-level {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid #667eea;
+        }
+        
+        .planning-level h4 {
+            color: #667eea;
+            font-size: 1.6em;
+            margin-bottom: 15px;
+        }
+        
+        .planning-level ul {
+            list-style: disc;
+            padding-left: 25px;
+            margin-top: 15px;
+        }
+        
+        .planning-level ul li {
+            padding: 5px 0;
+        }
+        
+        .approach-comparison {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            margin: 30px 0;
+        }
+        
+        .approach-box {
+            background: white;
+            border: 4px solid;
+            border-radius: 15px;
+            padding: 35px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .approach-box h3 {
+            font-size: 2em;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .characteristics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+        
+        .characteristic-item {
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .pros-cons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+        
+        .pros, .cons {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .pros h4 {
+            color: #2ecc71;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .cons h4 {
+            color: #e74c3c;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .pros ul, .cons ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .pros ul li, .cons ul li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .pros ul li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #2ecc71;
+            font-weight: bold;
+        }
+        
+        .cons ul li:before {
+            content: "✗";
+            position: absolute;
+            left: 0;
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        .planning-spectrum {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 40px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(252, 182, 159, 0.3);
+        }
+        
+        .spectrum-bar {
+            height: 40px;
+            background: linear-gradient(to right, #e74c3c 0%, #f39c12 25%, #2ecc71 50%, #f39c12 75%, #e74c3c 100%);
+            border-radius: 20px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .spectrum-label {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+            text-align: center;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        
+        .spectrum-label .left {
+            color: #e74c3c;
+            font-size: 1.1em;
+        }
+        
+        .spectrum-label .right {
+            color: #e74c3c;
+            font-size: 1.1em;
+        }
+        
+        .best-practices-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .practice-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .practice-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        
+        .practice-card h4 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+        
+        .practice-card p {
+            line-height: 1.6;
+        }
+        
+        .pitfalls-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .pitfalls-table thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .pitfalls-table th {
+            padding: 20px;
+            text-align: left;
+            font-size: 1.2em;
+        }
+        
+        .pitfalls-table td {
+            padding: 15px 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .pitfalls-table tbody tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .pitfall-name {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+        
+        .interactions-section {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 40px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(168, 237, 234, 0.3);
+        }
+        
+        .interactions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .interaction-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .interaction-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+        
+        .interaction-card h4 {
+            color: #667eea;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+        
+        .interaction-card p {
+            line-height: 1.6;
+        }
+        
+        .outcomes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .outcome-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .outcome-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .outcome-icon {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5em;
+            flex-shrink: 0;
+        }
+        
+        .outcome-text {
+            flex: 1;
+            font-size: 1.1em;
+            color: #2c3e50;
+        }
+        
+        .takeaway-box {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 50px;
+            border-radius: 20px;
+            margin: 50px 0;
+            box-shadow: 0 15px 40px rgba(240, 147, 251, 0.4);
+        }
+        
+        .takeaway-box h3 {
+            font-size: 2.5em;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .takeaway-box p {
+            font-size: 1.2em;
+            line-height: 1.8;
+            margin: 15px 0;
+        }
+        
+        .highlight {
+            background: rgba(255,255,255,0.3);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        
+        .quote {
+            background: rgba(255,255,255,0.2);
+            padding: 25px;
+            border-radius: 10px;
+            font-style: italic;
+            font-size: 1.3em;
+            text-align: center;
+            margin: 30px 0;
+            border-left: 5px solid white;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .comparison-table thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .comparison-table th {
+            padding: 20px;
+            text-align: left;
+            font-size: 1.2em;
+        }
+        
+        .comparison-table td {
+            padding: 15px 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .comparison-table tbody tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .approach-name {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .header .subtitle {
+                font-size: 1.2em;
+            }
+            
+            .content {
+                padding: 30px 20px;
+            }
+            
+            .section-title {
+                font-size: 1.8em;
+            }
+            
+            .key-concepts-grid,
+            .planning-types-grid,
+            .estimation-techniques,
+            .contract-types,
+            .best-practices-grid,
+            .interactions-grid,
+            .outcomes-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .matrix-grid {
+                grid-template-columns: 100px repeat(3, 1fr);
+                gap: 5px;
+            }
+            
+            .matrix-cell {
+                padding: 10px;
+                font-size: 0.9em;
+                min-height: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>📋 PMBOK® Guide 7th Edition</h1>
+        <div class="subtitle">Performance Domain 4: PLANNING</div>
+        <div class="domain-number">Domain 4 of 8</div>
+    </div>
+    
+    <div class="content">
+        <!-- Introduction -->
+        <div class="intro-section">
+            <h2>🎯 Welcome to the Planning Performance Domain</h2>
+            <p>Planning is the cornerstone of project success. It's the process of organizing and coordinating the work needed to deliver project outcomes. But here's the key insight from PMBOK 7: <strong>Planning is NOT a one-time event—it's a continuous activity throughout the project lifecycle.</strong></p>
+            <p>Whether you're using predictive, agile, or hybrid approaches, planning helps you:</p>
+            <ul style="margin-top: 15px; font-size: 1.1em;">
+                <li>✓ Establish a clear roadmap for project delivery</li>
+                <li>✓ Coordinate team activities and resources</li>
+                <li>✓ Identify and mitigate risks early</li>
+                <li>✓ Set realistic expectations with stakeholders</li>
+                <li>✓ Create baselines for measuring progress</li>
+                <li>✓ Adapt to changes while maintaining focus on objectives</li>
+            </ul>
+        </div>
+        
+        <!-- Definition -->
+        <div class="definition-box">
+            <h3>📖 What is the Planning Performance Domain?</h3>
+            <p><strong>The Planning Performance Domain addresses the activities and functions associated with the initial, ongoing, and evolving organization and coordination of project deliverables.</strong></p>
+            <p style="margin-top: 20px;">It encompasses all planning activities—from high-level strategic planning to detailed tactical planning—and recognizes that planning is iterative and continuous, not a one-time phase.</p>
+        </div>
+        
+        <!-- Key Concepts -->
+        <h2 class="section-title"><span class="emoji">💡</span> Key Concepts in Planning</h2>
+        
+        <div class="key-concepts-grid">
+            <div class="concept-card">
+                <h4>🔄 1. Planning is Continuous</h4>
+                <p><strong>Planning never stops!</strong> It's an ongoing activity throughout the project lifecycle, not just an upfront phase.</p>
+                <ul>
+                    <li>Initial planning at project start</li>
+                    <li>Ongoing refinement as work progresses</li>
+                    <li>Re-planning when changes occur</li>
+                    <li>Adaptive planning based on learning</li>
+                </ul>
+                <p style="margin-top: 15px; font-style: italic; color: #667eea;">"Plans are nothing; planning is everything." - Dwight D. Eisenhower</p>
+            </div>
+            
+            <div class="concept-card">
+                <h4>📏 2. Planning Horizon</h4>
+                <p><strong>Plan at the appropriate level of detail for the timeframe.</strong></p>
+                <ul>
+                    <li><strong>Near-term:</strong> Detailed, specific plans</li>
+                    <li><strong>Mid-term:</strong> Moderate detail, some flexibility</li>
+                    <li><strong>Long-term:</strong> High-level, directional plans</li>
+                </ul>
+                <p style="margin-top: 15px; background: #f8f9fa; padding: 10px; border-radius: 5px;">
+                    <strong>Rolling Wave Planning:</strong> Plan in detail for the near term, and progressively elaborate plans as you get closer to future work.
+                </p>
+            </div>
+            
+            <div class="concept-card">
+                <h4>⚖️ 3. Planning Variables</h4>
+                <p><strong>Balance the competing constraints:</strong></p>
+                <ul>
+                    <li><strong>Scope:</strong> What will be delivered</li>
+                    <li><strong>Schedule:</strong> When it will be delivered</li>
+                    <li><strong>Cost:</strong> How much it will cost</li>
+                    <li><strong>Quality:</strong> Standards and acceptance criteria</li>
+                    <li><strong>Resources:</strong> People, equipment, materials</li>
+                    <li><strong>Risk:</strong> Uncertainties and opportunities</li>
+                </ul>
+                <p style="margin-top: 15px; background: #f8f9fa; padding: 10px; border-radius: 5px;">
+                    <strong>Remember:</strong> Changes to one variable affect others. Planning requires constant balancing and trade-off decisions.
+                </p>
+            </div>
+            
+            <div class="concept-card">
+                <h4>🎨 4. Tailoring Planning Approach</h4>
+                <p><strong>One size does NOT fit all!</strong> Tailor your planning approach based on:</p>
+                <ul>
+                    <li>Project complexity and uncertainty</li>
+                    <li>Organizational culture and maturity</li>
+                    <li>Stakeholder expectations</li>
+                    <li>Regulatory requirements</li>
+                    <li>Team experience and capability</li>
+                    <li>Available tools and resources</li>
+                </ul>
+            </div>
+            
+            <div class="concept-card">
+                <h4>🤝 5. Collaborative Planning</h4>
+                <p><strong>Planning is a team sport!</strong> Involve the right people:</p>
+                <ul>
+                    <li>Project team members</li>
+                    <li>Subject matter experts</li>
+                    <li>Key stakeholders</li>
+                    <li>Customers/end users</li>
+                    <li>Functional managers</li>
+                </ul>
+                <p style="margin-top: 15px; background: #f8f9fa; padding: 10px; border-radius: 5px;">
+                    <strong>Benefit:</strong> Better estimates, increased buy-in, diverse perspectives, early issue identification.
+                </p>
+            </div>
+            
+            <div class="concept-card">
+                <h4>📊 6. Establishing Baselines</h4>
+                <p><strong>Baselines are your reference points for measuring performance:</strong></p>
+                <ul>
+                    <li><strong>Scope Baseline:</strong> Approved scope statement + WBS + WBS Dictionary</li>
+                    <li><strong>Schedule Baseline:</strong> Approved project schedule</li>
+                    <li><strong>Cost Baseline:</strong> Approved time-phased budget</li>
+                </ul>
+                <p style="margin-top: 15px; background: #f8f9fa; padding: 10px; border-radius: 5px;">
+                    <strong>Performance Measurement Baseline (PMB):</strong> Integration of scope, schedule, and cost baselines used for Earned Value Management.
+                </p>
+            </div>
+        </div>
+        
+        <!-- Types of Planning -->
+        <h2 class="section-title"><span class="emoji">📋</span> Types of Planning</h2>
+        
+        <div class="planning-types-grid">
+            <div class="planning-type-card">
+                <h4>🎯 Strategic Planning</h4>
+                <div class="level">Level: High-Level</div>
+                <div class="timeframe">Timeframe: Long-term (1-5+ years)</div>
+                <p><strong>Focus:</strong> Overall direction, goals, and alignment with organizational strategy</p>
+                <p style="margin-top: 15px;"><strong>Key Activities:</strong></p>
+                <ul>
+                    <li>Define project vision and objectives</li>
+                    <li>Align with business strategy</li>
+                    <li>Identify major milestones</li>
+                    <li>Establish success criteria</li>
+                    <li>Determine high-level approach</li>
+                </ul>
+                <p style="margin-top: 15px; background: rgba(255,255,255,0.2); padding: 10px; border-radius: 5px;">
+                    <strong>Example:</strong> "We will develop a new mobile app to increase customer engagement by 40% within 18 months."
+                </p>
+            </div>
+            
+            <div class="planning-type-card">
+                <h4>🎯 Tactical Planning</h4>
+                <div class="level">Level: Mid-Level</div>
+                <div class="timeframe">Timeframe: Medium-term (3-12 months)</div>
+                <p><strong>Focus:</strong> How to achieve strategic objectives through specific initiatives</p>
+                <p style="margin-top: 15px;"><strong>Key Activities:</strong></p>
+                <ul>
+                    <li>Break down strategy into phases</li>
+                    <li>Define major deliverables</li>
+                    <li>Allocate resources</li>
+                    <li>Identify dependencies</li>
+                    <li>Plan releases/increments</li>
+                </ul>
+                <p style="margin-top: 15px; background: rgba(255,255,255,0.2); padding: 10px; border-radius: 5px;">
+                    <strong>Example:</strong> "Phase 1: Design and prototype (3 months), Phase 2: Development (6 months), Phase 3: Testing and launch (3 months)."
+                </p>
+            </div>
+            
+            <div class="planning-type-card">
+                <h4>🎯 Operational Planning</h4>
+                <div class="level">Level: Detailed</div>
+                <div class="timeframe">Timeframe: Short-term (days to weeks)</div>
+                <p><strong>Focus:</strong> Day-to-day activities and tasks to execute the work</p>
+                <p style="margin-top: 15px;"><strong>Key Activities:</strong></p>
+                <ul>
+                    <li>Define specific tasks</li>
+                    <li>Assign responsibilities</li>
+                    <li>Estimate durations</li>
+                    <li>Schedule daily/weekly work</li>
+                    <li>Coordinate team activities</li>
+                </ul>
+                <p style="margin-top: 15px; background: rgba(255,255,255,0.2); padding: 10px; border-radius: 5px;">
+                    <strong>Example:</strong> "This sprint: Complete user authentication module (5 days), integrate payment gateway (3 days), conduct unit testing (2 days)."
+                </p>
+            </div>
+        </div>
+        
+        <!-- Planning Components -->
+        <h2 class="section-title"><span class="emoji">🧩</span> Key Planning Components</h2>
+        
+        <div class="key-concepts-grid">
+            <div class="concept-card">
+                <h4>1️⃣ Scope Planning</h4>
+                <p><strong>Define what's in and what's out!</strong></p>
+                <ul>
+                    <li>Collect requirements</li>
+                    <li>Define scope statement</li>
+                    <li>Create Work Breakdown Structure (WBS)</li>
+                    <li>Establish acceptance criteria</li>
+                    <li>Define scope boundaries</li>
+                </ul>
+                <p style="margin-top: 15px; background: #f8f9fa; padding: 10px; border-radius: 5px;">
+                    <strong>Key Output:</strong> Scope Baseline (Scope Statement + WBS + WBS Dictionary)
+                </p>
+            </div>
+            
+            <div class="concept-card">
+                <h4>2️⃣ Schedule Planning</h4>
+                <p><strong>When will the work be done?</strong></p>
+                <ul>
+                    <li>Define activities</li>
+                    <li>Sequence activities</li>
+                    <li>Estimate durations</li>
+                    <li>Develop schedule</li>
+                    <li>Identify critical path</li>
+                </ul>
+                <p style="margin-top: 15px; background: #f8f9fa; padding: 10px; border-radius: 5px;">
+                    <strong>Key Output:</strong> Schedule Baseline with milestones and dependencies
+                </p>
+            </div>
+            
+            <div class="concept-card">
+                <h4>3️⃣ Cost Planning</h4>
+                <p><strong>How much will it cost?</strong></p>
+                <ul>
+                    <li>Estimate costs</li>
+                    <li>Determine budget</li>
+                    <li>Establish cost baseline</li>
+                    <li>Plan funding requirements</li>
+                    <li>Allocate contingency reserves</li>
+                </ul>
+                <p style="margin-top: 15px; background: #f8f9fa; padding: 10px; border-radius: 5px;">
+                    <strong>Key Output:</strong> Cost Baseline (time-phased budget)
+                </p>
+            </div>
+            
+            <div class="concept-card">
+                <h4>4️⃣ Resource Planning</h4>
+                <p><strong>Who and what do we need?</strong></p>
+                <ul>
+                    <li>Estimate resource requirements</li>
+                    <li>Plan resource acquisition</li>
+                    <li>Develop resource breakdown structure</li>
+                    <li>Level and smooth resources</li>
+                    <li>Plan team development</li>
+                </ul>
+                <p style="margin-top: 15px; background: #f8f9fa; padding: 10px; border-radius: 5px;">
+                    <strong>Key Output:</strong> Resource Management Plan with assignments
+                </p>
+            </div>
+            
+            <div class="concept-card">
+                <h4>5️⃣ Quality Planning</h4>
+                <p><strong>What standards must we meet?</strong></p>
+                <ul>
+                    <li>Identify quality standards</li>
+                    <li>Define quality metrics</li>
+                    <li>Plan quality assurance</li>
+                    <li>Plan quality control</li>
+                    <li>Define acceptance criteria</li>
+                </ul>
+                <p style="margin-top: 15px; background: #f8f9fa; padding: 10px; border-radius: 5px;">
+                    <strong>Key Output:</strong> Quality Management Plan with metrics and test plans
+                </p>
+            </div>
+            
+            <div class="concept-card">
+                <h4>6️⃣ Risk Planning</h4>
+                <p><strong>What could go wrong (or right)?</strong></p>
+                <ul>
+                    <li>Identify risks</li>
+                    <li>Perform qualitative analysis</li>
+                    <li>Perform quantitative analysis</li>
+                    <li>Plan risk responses</li>
+                    <li>Allocate contingency reserves</li>
+                </ul>
+                <p style="margin-top: 15px; background: #f8f9fa; padding: 10px; border-radius: 5px;">
+                    <strong>Key Output:</strong> Risk Register with response strategies
+                </p>
+            </div>
+            
+            <div class="concept-card">
+                <h4>7️⃣ Procurement Planning</h4>
+                <p><strong>What will we buy or outsource?</strong></p>
+                <ul>
+                    <li>Make-or-buy decisions</li>
+                    <li>Select contract types</li>
+                    <li>Plan procurement processes</li>
+                    <li>Prepare procurement documents</li>
+                    <li>Define selection criteria</li>
+                </ul>
+                <p style="margin-top: 15px; background: #f8f9fa; padding: 10px; border-radius: 5px;">
+                                    <strong>Key Output:</strong> Procurement Management Plan with SOW and RFP/RFQ
+                </p>
+            </div>
+            
+            <div class="concept-card">
+                <h4>8️⃣ Communications Planning</h4>
+                <p><strong>How will we communicate?</strong></p>
+                <ul>
+                    <li>Analyze communication requirements</li>
+                    <li>Determine communication methods</li>
+                    <li>Plan stakeholder engagement</li>
+                    <li>Define reporting structure</li>
+                    <li>Establish communication protocols</li>
+                </ul>
+                <p style="margin-top: 15px; background: #f8f9fa; padding: 10px; border-radius: 5px;">
+                    <strong>Key Output:</strong> Communications Management Plan
+                </p>
+            </div>
+            
+            <div class="concept-card">
+                <h4>9️⃣ Change Planning</h4>
+                <p><strong>How will we manage changes?</strong></p>
+                <ul>
+                    <li>Establish change control system</li>
+                    <li>Define change request process</li>
+                    <li>Create change control board</li>
+                    <li>Plan configuration management</li>
+                    <li>Define approval authorities</li>
+                </ul>
+                <p style="margin-top: 15px; background: #f8f9fa; padding: 10px; border-radius: 5px;">
+                    <strong>Key Output:</strong> Change Management Plan
+                </p>
+            </div>
+        </div>
+        
+        <!-- WBS Visual -->
+        <div class="wbs-visual">
+            <h3 style="color: #667eea; text-align: center; margin-bottom: 20px; font-size: 2em;">🌳 Work Breakdown Structure (WBS) Example</h3>
+            <p style="text-align: center; margin-bottom: 30px; font-size: 1.2em;">The WBS is a hierarchical decomposition of the total scope of work. It breaks down deliverables into manageable components.</p>
+            
+            <div class="wbs-tree">
+                <div class="wbs-level">
+                    <div class="wbs-node level-1">Mobile App Project</div>
+                </div>
+                
+                <div class="wbs-level">
+                    <div class="wbs-node level-2">1. Project Management</div>
+                    <div class="wbs-node level-2">2. Requirements</div>
+                    <div class="wbs-node level-2">3. Design</div>
+                    <div class="wbs-node level-2">4. Development</div>
+                    <div class="wbs-node level-2">5. Testing</div>
+                </div>
+                
+                <div class="wbs-level">
+                    <div class="wbs-node level-3">4.1 Frontend</div>
+                    <div class="wbs-node level-3">4.2 Backend</div>
+                    <div class="wbs-node level-3">4.3 Database</div>
+                    <div class="wbs-node level-3">4.4 Integration</div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px; background: white; padding: 20px; border-radius: 10px;">
+                <h4 style="color: #667eea; margin-bottom: 15px;">📋 WBS Best Practices:</h4>
+                <ul style="list-style: disc; padding-left: 30px;">
+                    <li><strong>100% Rule:</strong> WBS includes 100% of the work defined by the project scope</li>
+                    <li><strong>Mutually Exclusive:</strong> No overlap between elements at the same level</li>
+                    <li><strong>Outcome-Oriented:</strong> Focus on deliverables, not activities</li>
+                    <li><strong>Appropriate Level:</strong> Decompose to a level that allows for effective planning and control</li>
+                    <li><strong>Work Packages:</strong> Lowest level should be manageable work packages (8-80 hour rule)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Estimation Techniques -->
+        <h2 class="section-title"><span class="emoji">📊</span> Estimation Techniques</h2>
+        
+        <div class="estimation-techniques">
+            <div class="technique-card">
+                <h4>🎯 Analogous Estimating</h4>
+                <p><strong>Top-Down Approach</strong></p>
+                <p>Uses historical data from similar past projects to estimate current project parameters.</p>
+                <p style="margin-top: 15px;"><strong>When to Use:</strong></p>
+                <ul>
+                    <li>Limited detailed information available</li>
+                    <li>Early project phases</li>
+                    <li>Quick, high-level estimates needed</li>
+                </ul>
+                <p style="margin-top: 15px;"><strong>Accuracy:</strong> -25% to +75%</p>
+                <div class="formula">Similar Project Cost × Adjustment Factor = Estimate</div>
+                <p style="margin-top: 15px; background: #f8f9fa; padding: 10px; border-radius: 5px;">
+                    <strong>Example:</strong> Last mobile app cost $200K and took 6 months. This one is similar but 20% larger, so estimate: $240K and 7 months.
+                </p>
+            </div>
+            
+            <div class="technique-card">
+                <h4>🔢 Parametric Estimating</h4>
+                <p><strong>Statistical Approach</strong></p>
+                <p>Uses statistical relationship between historical data and other variables to calculate estimates.</p>
+                <p style="margin-top: 15px;"><strong>When to Use:</strong></p>
+                <ul>
+                    <li>Historical data is available and reliable</li>
+                    <li>Parameters are quantifiable</li>
+                    <li>Relationship is scalable</li>
+                </ul>
+                <p style="margin-top: 15px;"><strong>Accuracy:</strong> -15% to +25%</p>
+                <div class="formula">Unit Cost/Time × Quantity = Estimate</div>
+                <p style="margin-top: 15px; background: #f8f9fa; padding: 10px; border-radius: 5px;">
+                    <strong>Example:</strong> Historical data shows $500 per function point. Project has 400 function points. Estimate: $500 × 400 = $200K
+                </p>
+            </div>
+            
+            <div class="technique-card">
+                <h4>🔍 Bottom-Up Estimating</h4>
+                <p><strong>Detailed Approach</strong></p>
+                <p>Estimates individual work packages or activities, then aggregates them to get total project estimate.</p>
+                <p style="margin-top: 15px;"><strong>When to Use:</strong></p>
+                <ul>
+                    <li>Detailed scope is defined</li>
+                    <li>High accuracy is required</li>
+                    <li>WBS is complete</li>
+                </ul>
+                <p style="margin-top: 15px;"><strong>Accuracy:</strong> -5% to +10%</p>
+                <div class="formula">Sum of All Work Package Estimates = Total Estimate</div>
+                <p style="margin-top: 15px; background: #f8f9fa; padding: 10px; border-radius: 5px;">
+                    <strong>Example:</strong> Task A: 40 hrs, Task B: 60 hrs, Task C: 80 hrs. Total: 180 hours
+                </p>
+            </div>
+            
+            <div class="technique-card">
+                <h4>📈 Three-Point Estimating</h4>
+                <p><strong>Risk-Based Approach</strong></p>
+                <p>Uses three estimates to define an approximate range: Optimistic (O), Most Likely (M), and Pessimistic (P).</p>
+                <p style="margin-top: 15px;"><strong>When to Use:</strong></p>
+                <ul>
+                    <li>Uncertainty exists</li>
+                    <li>Risk assessment needed</li>
+                    <li>More accurate estimates required</li>
+                </ul>
+                <p style="margin-top: 15px;"><strong>Formulas:</strong></p>
+                <div class="formula">Triangular: (O + M + P) ÷ 3</div>
+                <div class="formula">PERT: (O + 4M + P) ÷ 6</div>
+                <p style="margin-top: 15px; background: #f8f9fa; padding: 10px; border-radius: 5px;">
+                    <strong>PERT gives more weight to the Most Likely estimate</strong>
+                </p>
+            </div>
+        </div>
+        
+        <!-- PERT Example -->
+        <div class="pert-example">
+            <h4>📊 PERT Estimation Example: Detailed Calculation</h4>
+            <p style="text-align: center; font-size: 1.2em; margin-bottom: 20px;">Let's estimate the duration for developing a user authentication module:</p>
+            
+            <div class="pert-inputs">
+                <div class="pert-input">
+                    <div class="label">Optimistic (O)</div>
+                    <div class="value">5 days</div>
+                    <p style="margin-top: 10px; font-size: 0.9em;">Best case scenario - everything goes perfectly</p>
+                </div>
+                
+                <div class="pert-input">
+                    <div class="label">Most Likely (M)</div>
+                    <div class="value">8 days</div>
+                    <p style="margin-top: 10px; font-size: 0.9em;">Realistic estimate based on experience</p>
+                </div>
+                
+                <div class="pert-input">
+                    <div class="label">Pessimistic (P)</div>
+                    <div class="value">15 days</div>
+                    <p style="margin-top: 10px; font-size: 0.9em;">Worst case - major issues encountered</p>
+                </div>
+            </div>
+            
+            <div class="pert-calculation">
+                <h4 style="color: #667eea; margin-bottom: 15px; text-align: center;">Calculation Steps:</h4>
+                <div class="formula-line"><strong>Step 1:</strong> Identify the three estimates</div>
+                <div class="formula-line">O = 5 days, M = 8 days, P = 15 days</div>
+                <div class="formula-line" style="margin-top: 15px;"><strong>Step 2:</strong> Apply PERT formula</div>
+                <div class="formula-line">PERT = (O + 4M + P) ÷ 6</div>
+                <div class="formula-line" style="margin-top: 15px;"><strong>Step 3:</strong> Substitute values</div>
+                <div class="formula-line">PERT = (5 + 4×8 + 15) ÷ 6</div>
+                <div class="formula-line">PERT = (5 + 32 + 15) ÷ 6</div>
+                <div class="formula-line">PERT = 52 ÷ 6</div>
+                <div class="formula-line">PERT = 8.67 days</div>
+            </div>
+            
+            <div class="pert-result">
+                ✅ Expected Duration: 8.67 days (≈ 9 days)
+            </div>
+            
+            <div style="margin-top: 20px; background: white; padding: 
+20px; border-radius: 10px;">
+                <h4 style="color: #667eea; margin-bottom: 15px;">💡 Key Insights:</h4>
+                <ul style="list-style: disc; padding-left: 30px;">
+                    <li><strong>Standard Deviation (σ):</strong> (P - O) ÷ 6 = (15 - 5) ÷ 6 = 1.67 days</li>
+                    <li><strong>Variance (σ²):</strong> 1.67² = 2.79 days²</li>
+                    <li><strong>68% Confidence:</strong> 8.67 ± 1.67 = 7 to 10.34 days</li>
+                    <li><strong>95% Confidence:</strong> 8.67 ± (2 × 1.67) = 5.33 to 12 days</li>
+                    <li><strong>Why PERT?</strong> It accounts for uncertainty and gives more weight to the most likely scenario</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Risk Matrix -->
+        <div class="risk-matrix">
+            <h3 style="color: #667eea; text-align: center; margin-bottom: 20px; font-size: 2em;">⚠️ Risk Probability and Impact Matrix</h3>
+            <p style="text-align: center; margin-bottom: 30px; font-size: 1.2em;">A tool for prioritizing risks based on their probability of occurrence and potential impact on project objectives.</p>
+            
+            <div class="matrix-grid">
+                <div class="matrix-cell matrix-header"></div>
+                <div class="matrix-cell matrix-header">Low Impact</div>
+                <div class="matrix-cell matrix-header">Medium Impact</div>
+                <div class="matrix-cell matrix-header">High Impact</div>
+                
+                <div class="matrix-cell matrix-label">High Probability</div>
+                <div class="matrix-cell risk-medium">MEDIUM<br/>Score: 0.30</div>
+                <div class="matrix-cell risk-high">HIGH<br/>Score: 0.60</div>
+                <div class="matrix-cell risk-critical">CRITICAL<br/>Score: 0.90</div>
+                
+                <div class="matrix-cell matrix-label">Medium Probability</div>
+                <div class="matrix-cell risk-low">LOW<br/>Score: 0.15</div>
+                <div class="matrix-cell risk-medium">MEDIUM<br/>Score: 0.30</div>
+                <div class="matrix-cell risk-high">HIGH<br/>Score: 0.60</div>
+                
+                <div class="matrix-cell matrix-label">Low Probability</div>
+                <div class="matrix-cell risk-low">LOW<br/>Score: 0.05</div>
+                <div class="matrix-cell risk-low">LOW<br/>Score: 0.15</div>
+                <div class="matrix-cell risk-medium">MEDIUM<br/>Score: 0.30</div>
+            </div>
+            
+            <div style="margin-top: 30px; background: white; padding: 20px; border-radius: 10px;">
+                <h4 style="color: #667eea; margin-bottom: 15px;">🎯 Risk Response Strategies:</h4>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-top: 15px;">
+                    <div style="background: #e74c3c; color: white; padding: 15px; border-radius: 10px;">
+                        <strong>CRITICAL/HIGH Risks:</strong><br/>
+                        • Immediate action required<br/>
+                        • Escalate to senior management<br/>
+                        • Develop detailed response plans<br/>
+                        • Monitor continuously
+                    </div>
+                    <div style="background: #f39c12; color: white; padding: 15px; border-radius: 10px;">
+                        <strong>MEDIUM Risks:</strong><br/>
+                        • Develop response strategies<br/>
+                        • Assign risk owners<br/>
+                        • Monitor regularly<br/>
+                        • Allocate contingency reserves
+                    </div>
+                    <div style="background: #2ecc71; color: white; padding: 15px; border-radius: 10px;">
+                        <strong>LOW Risks:</strong><br/>
+                        • Add to watch list<br/>
+                        • Periodic review<br/>
+                        • May not require active response<br/>
+                        • Document for awareness
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Contract Types -->
+        <h2 class="section-title"><span class="emoji">📝</span> Contract Types in Procurement Planning</h2>
+        
+        <div class="contract-types">
+            <div class="contract-card" style="border-left-color: #2ecc71;">
+                <h4>Fixed Price (FP) / Lump Sum</h4>
+                <div class="risk-indicator" style="background: #2ecc71;">Buyer Risk: LOW | Seller Risk: HIGH</div>
+                <p><strong>Description:</strong> Total price is fixed at contract signing. Seller delivers defined scope for agreed price.</p>
+                <p style="margin-top: 15px;"><strong>Types:</strong></p>
+                <ul style="margin-top: 10px;">
+                    <li><strong>Firm Fixed Price (FFP):</strong> Price not subject to adjustment</li>
+                    <li><strong>Fixed Price Incentive Fee (FPIF):</strong> Price adjusted based on performance</li>
+                    <li><strong>Fixed Price with Economic Price Adjustment (FP-EPA):</strong> Allows for inflation adjustments</li>
+                </ul>
+                <p style="margin-top: 15px; background: #f8f9fa; padding: 10px; border-radius: 5px;">
+                    <strong>Best For:</strong> Well-defined scope, stable requirements, experienced sellers
+                </p>
+            </div>
+            
+            <div class="contract-card" style="border-left-color: #f39c12;">
+                <h4>Cost Reimbursable (CR)</h4>
+                <div class="risk-indicator" style="background: #f39c12;">Buyer Risk: HIGH | Seller Risk: LOW</div>
+                <p><strong>Description:</strong> Buyer reimburses seller for actual costs plus fee (profit). Total cost unknown at start.</p>
+                <p style="margin-top: 15px;"><strong>Types:</strong></p>
+                <ul style="margin-top: 10px;">
+                    <li><strong>Cost Plus Fixed Fee (CPFF):</strong> Costs + predetermined fixed fee</li>
+                    <li><strong>Cost Plus Incentive Fee (CPIF):</strong> Costs + fee based on performance</li>
+                    <li><strong>Cost Plus Award Fee (CPAF):</strong> Costs + subjective performance fee</li>
+                    <li><strong>Cost Plus Percentage of Cost (CPPC):</strong> Costs + % of costs (rarely used)</li>
+                </ul>
+                <p style="margin-top: 15px; background: #f8f9fa; padding: 10px; border-radius: 5px;">
+                    <strong>Best For:</strong> Uncertain scope, R&D projects, evolving requirements
+                </p>
+            </div>
+            
+            <div class="contract-card" style="border-left-color: #3498db;">
+                <h4>Time & Materials (T&M)</h4>
+                <div class="risk-indicator" style="background: #3498db;">Buyer Risk: MEDIUM | Seller Risk: MEDIUM</div>
+                <p><strong>Description:</strong> Hybrid contract. Buyer pays for time (hourly/daily rates) and materials used.</p>
+                <p style="margin-top: 15px;"><strong>Characteristics:</strong></p>
+                <ul style="margin-top: 10px;">
+                    <li>Preset unit rates for labor categories</li>
+                    <li>Actual materials costs reimbursed</li>
+                    <li>Often includes not-to-exceed (NTE) clause</li>
+                    <li>Flexible for changing requirements</li>
+                </ul>
+                <p style="margin-top: 15px; background: #f8f9fa; padding: 10px; border-radius: 5px;">
+                    <strong>Best For:</strong> Staff augmentation, uncertain duration, evolving scope
+                </p>
+            </div>
+            
+            <div class="contract-card" style="border-left-color: #9b59b6;">
+                <h4>Indefinite Delivery (ID)</h4>
+                <div class="risk-indicator" style="background: #9b59b6;">Buyer Risk: VARIES | Seller Risk: VARIES</div>
+                <p><strong>Description:</strong> Provides for indefinite quantity of supplies/services during a fixed period.</p>
+                <p style="margin-top: 15px;"><strong>Types:</strong></p>
+                <ul style="margin-top: 10px;">
+                    <li><strong>Indefinite Delivery/Indefinite Quantity (IDIQ):</strong> Min/max quantities specified</li>
+                    <li><strong>Definite Quantity:</strong> Specific quantity, indefinite delivery schedule</li>
+                    <li><strong>Requirements:</strong> All actual requirements during period</li>
+                </ul>
+                <p style="margin-top: 15px; background: #f8f9fa; padding: 10px; border-radius: 5px;">
+                    <strong>Best For:</strong> Ongoing services, multiple task orders, long-term relationships
+                </p>
+            </div>
+        </div>
+        
+        <!-- Agile Planning -->
+        <h2 class="section-title"><span class="emoji">🔄</span> Agile Planning Approach</h2>
+        
+        <div class="agile-planning-levels">
+            <h3 style="color: #667eea; text-align: center; margin-bottom: 30px; font-size: 2em;">Agile Planning Hierarchy</h3>
+            
+            <div class="planning-level">
+                <h4>🎯 Level 1: Product Vision & Roadmap</h4>
+                <p><strong>Timeframe:</strong> 6-24 months | <strong>Detail Level:</strong> High-level strategic</p>
+                <p style="margin-top: 15px;"><strong>Purpose:</strong> Define the overall product vision, strategic goals, and major themes/epics.</p>
+                <ul>
+                    <li>Product vision statement</li>
+                    <li>Strategic objectives and success metrics</li>
+                    <li>High-level roadmap with major releases</li>
+                    <li>Key stakeholder identification</li>
+                    <li>Budget and resource allocation</li>
+                </ul>
+                <p style="margin-top: 15px; background: #f8f9fa; padding: 10px; border-radius: 5px;">
+                    <strong>Example:</strong> "Build a mobile banking app that increases customer engagement by 50% over 18 months through 4 major releases."
+                </p>
+            </div>
+            
+            <div class="planning-level">
+                <h4>📋 Level 2: Release Planning</h4>
+                <p><strong>Timeframe:</strong> 2-6 months | <strong>Detail Level:</strong> Medium-level tactical</p>
+                <p style="margin-top: 15px;"><strong>Purpose:</strong> Plan what features/epics will be delivered in upcoming releases.</p>
+                <ul>
+                    <li>Break down epics into features/user stories</li>
+                    <li>Prioritize product backlog</li>
+                    <li>Estimate at feature level (story points/T-shirt sizes)</li>
+                    <li>Identify dependencies and risks</li
+                    <li>Define release goals and success criteria</li>
+                    <li>Plan for 2-4 sprints/iterations</li>
+                </ul>
+                <p style="margin-top: 15px; background: #f8f9fa; padding: 10px; border-radius: 5px;">
+                    <strong>Example:</strong> "Release 2.0 will include account management, bill pay, and mobile check deposit features over 3 sprints."
+                </p>
+            </div>
+            
+            <div class="planning-level">
+                <h4>🏃 Level 3: Sprint/Iteration Planning</h4>
+                <p><strong>Timeframe:</strong> 1-4 weeks | <strong>Detail Level:</strong> Detailed operational</p>
+                <p style="margin-top: 15px;"><strong>Purpose:</strong> Plan the specific work to be completed in the upcoming sprint.</p>
+                <ul>
+                    <li>Select user stories from product backlog</li>
+                    <li>Break stories into tasks (hours)</li>
+                    <li>Team commits to sprint goal</li>
+                    <li>Estimate capacity and velocity</li>
+                    <li>Identify impediments</li>
+                    <li>Define Definition of Done (DoD)</li>
+                </ul>
+                <p style="margin-top: 15px; background: #f8f9fa; padding: 10px; border-radius: 5px;">
+                    <strong>Example:</strong> "Sprint 5: Complete 8 user stories (34 story points) including login authentication and password reset."
+                </p>
+            </div>
+            
+            <div class="planning-level">
+                <h4>📅 Level 4: Daily Planning</h4>
+                <p><strong>Timeframe:</strong> Daily | <strong>Detail Level:</strong> Task-level</p>
+                <p style="margin-top: 15px;"><strong>Purpose:</strong> Coordinate daily work and address immediate impediments.</p>
+                <ul>
+                    <li>Daily stand-up/scrum meetings (15 minutes)</li>
+                    <li>What did I complete yesterday?</li>
+                    <li>What will I work on today?</li>
+                    <li>What impediments do I face?</li>
+                    <li>Update task board/burndown chart</li>
+                    <li>Adjust plans based on progress</li>
+                </ul>
+                <p style="margin-top: 15px; background: #f8f9fa; padding: 10px; border-radius: 5px;">
+                    <strong>Example:</strong> "Today I'll complete the API integration task and start unit testing. Blocked on database access."
+                </p>
+            </div>
+        </div>
+        
+        <!-- Predictive vs Adaptive Planning -->
+        <h2 class="section-title"><span class="emoji">⚖️</span> Predictive vs. Adaptive Planning</h2>
+        
+        <div class="approach-comparison">
+            <div class="approach-box" style="border-color: #3498db;">
+                <h3 style="color: #3498db;">🏗️ Predictive (Plan-Driven) Planning</h3>
+                
+                <div class="characteristics">
+                    <div class="characteristic-item" style="background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);">
+                        Detailed Upfront Planning
+                    </div>
+                    <div class="characteristic-item" style="background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);">
+                        Fixed Scope & Requirements
+                    </div>
+                    <div class="characteristic-item" style="background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);">
+                        Sequential Phases
+                    </div>
+                    <div class="characteristic-item" style="background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);">
+                        Change Control Process
+                    </div>
+                </div>
+                
+                <div style="margin-top: 25px; background: #f8f9fa; padding: 20px; border-radius: 10px;">
+                    <h4 style="color: #3498db; margin-bottom: 15px;">📝 Key Characteristics:</h4>
+                    <ul style="list-style: disc; padding-left: 30px;">
+                        <li><strong>Comprehensive documentation</strong> created before execution</li>
+                        <li><strong>Detailed WBS</strong> with all work packages defined</li>
+                        <li><strong>Critical path method</strong> for scheduling</li>
+                        <li><strong>Baseline management</strong> with formal change control</li>
+                        <li><strong>Gantt charts</strong> and milestone tracking</li>
+                        <li><strong>Earned Value Management</strong> for performance measurement</li>
+                    </ul>
+                </div>
+                
+                <div class="pros-cons">
+                    <div class="pros">
+                        <h4>✅ Advantages</h4>
+                        <ul>
+                            <li>Clear project roadmap from start</li>
+                            <li>Easier to estimate total cost and time</li>
+                            <li>Well-suited for fixed-price contracts</li>
+                            <li>Comprehensive documentation</li>
+                            <li>Predictable delivery dates</li>
+                            <li>Good for regulatory compliance</li>
+                            <li>Easier resource planning</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="cons">
+                        <h4>❌ Disadvantages</h4>
+                        <ul>
+                            <li>Less flexible to changes</li>
+                            <li>Late customer feedback</li>
+                            <li>High upfront planning effort</li>
+                            <li>Risk of building wrong solution</li>
+                            <li>Longer time to market</li>
+                            <li>Difficult in uncertain environments</li>
+                            <li>Can be bureaucratic</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 20px; background: #e8f4f8; padding: 15px; border-radius: 10px; border-left: 5px solid #3498db;">
+                    <strong>🎯 Best For:</strong> Construction projects, manufacturing, infrastructure, regulatory environments, well-defined requirements, stable technology
+                </div>
+            </div>
+            
+            <div class="approach-box" style="border-color: #2ecc71;">
+                <h3 style="color: #2ecc71;">🔄 Adaptive (Change-Driven) Planning</h3>
+                
+                <div class="characteristics">
+                    <div class="characteristic-item" style="background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);">
+                        Iterative Planning
+                    </div>
+                    <div class="characteristic-item" style="background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);">
+                        Evolving Requirements
+                    </div>
+                    <div class="characteristic-item" style="background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);">
+                        Incremental Delivery
+                    </div>
+                    <div class="characteristic-item" style="background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);">
+                        Embrace Change
+                    </div>
+                </div>
+                
+                <div style="margin-top: 25px; background: #f8f9fa; padding: 20px; border-radius: 10px;">
+                    <h4 style="color: #2ecc71; margin-bottom: 15px;">📝 Key Characteristics:</h4>
+                    <ul style="list-style: disc; padding-left: 30px;">
+                        <li><strong>Just-in-time planning</strong> at multiple levels</li>
+                        <li><strong>Product backlog</strong> instead of detailed WBS</li>
+                        <li><strong>Time-boxed iterations</strong> (sprints)</li>
+                        <li><strong>Continuous reprioritization</strong> based on value</li>
+                        <li><strong>Velocity-based planning</strong> and estimation</li>
+                        <li><strong>Frequent inspection and adaptation</strong></li>
+                    </ul>
+                </div>
+                
+                <div class="pros-cons">
+                    <div class="pros">
+                        <h4>✅ Advantages</h4>
+                        <ul>
+                            <li>Highly flexible to changes</li>
+                            <li>Early and frequent customer feedback</li>
+                            <li>Faster time to market</li>
+                            <li>Reduced risk of wrong solution</li>
+                            <li>Continuous value delivery</li>
+                            <li>Better team engagement</li>
+                            <li>Adapts to uncertainty</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="cons">
+                        <h4>❌ Disadvantages</h4>
+                        <ul>
+                            <li>Less predictable end date/cost</li>
+                            <li>Requires customer involvement</li>
+                            <li>Can lack comprehensive documentation</li>
+                            <li>Difficult for fixed-price contracts</li>
+                            <li>Requires cultural shift</li>
+                            <li>Scope creep risk</li>
+                            <li>Challenging resource planning</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 20px; background: #e8f8f0; padding: 15px; border-radius: 10px; border-left: 5px solid #2ecc71;">
+                    <strong>🎯 Best For:</strong> Software development, product innovation, R&D, uncertain requirements, rapidly changing markets, customer-centric products
+                </div>
+            </div>
+        </div>
+        
+        <!-- Planning Spectrum -->
+        <div class="planning-spectrum">
+            <h3 style="color: #667eea; text-align: center; margin-bottom: 20px; font-size: 2em;">📊 The Planning Approach Spectrum</h3>
+            <p style="text-align: center; margin-bottom: 30px; font-size: 1.2em;">Most projects fall somewhere on the spectrum between fully predictive and fully adaptive. Choose based on your project context!</p>
+            
+            <div class="spectrum-bar"></div>
+            
+            <div class="spectrum-label">
+                <div class="left">
+                    <strong>PREDICTIVE</strong><br/>
+                    (Plan-Driven)
+                </div>
+                <div style="color: #2ecc71; font-size: 1.3em;">
+                    <strong>HYBRID</strong><br/>
+                    (Balanced)
+                </div>
+                <div class="right">
+                    <strong>ADAPTIVE</strong><br/>
+                    (Change-Driven)
+                </div>
+            </div>
+            
+            <div style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                <div style="background: white; padding: 20px; border-radius: 10px;">
+                    <h4 style="color: #e74c3c; margin-bottom: 15px;">⬅️ Move LEFT when:</h4>
+                    <ul style="list-style: disc; padding-left: 25px;">
+                        <li>Requirements are well-defined and stable</li>
+                        <li>Technology is proven and understood</li>
+                        <li>Regulatory compliance is critical</li>
+                        <li>Fixed-price contract</li>
+                        <li>Low tolerance for change</li>
+                        <li>Distributed team with limited collaboration</li>
+                    </ul>
+                

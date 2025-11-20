@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PMBOK Guide 7th Edition - The Standard for Project Management: Sections 1 & 2</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            color: #666;
+        }
+
+        .section-tabs {
+            display: flex;
+            background: white;
+            border-radius: 15px;
+            padding: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .tab:hover:not(.active) {
+            background: #f8f9fa;
+        }
+
+        .content-area {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-content {
+            display: none;
+        }
+
+        .section-content.active {
+            display: block;
+        }
+
+        .intro-card {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            border-radius: 15px;
+            padding: 30px;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .intro-card h2 {
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+
+        .intro-card p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            opacity: 0.95;
+        }
+
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .concept-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            border-left: 5px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .concept-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .concept-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .concept-card p {
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .audience-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .audience-card:hover {
+            transform: scale(1.05);
+        }
+
+        .audience-card i {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+
+        .audience-card h4 {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .value-system {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .value-system h3 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .system-diagram {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            border: 2px solid #e9ecef;
+        }
+
+        .system-flow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .system-flow::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            z-index: 0;
+        }
+
+        .system-component {
+            background: white;
+            border: 3px solid #667eea;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            width: 150px;
+            z-index: 1;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .system-component:hover {
+            transform: scale(1.1);
+            background: #667eea;
+            color: white;
+        }
+
+        .system-component i {
+            font-size: 2em;
+            margin-bottom: 10px;
+            color: #667eea;
+        }
+
+        .system-component:hover i {
+            color: white;
+        }
+
+        .info-flow {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            border: 2px solid #e9ecef;
+        }
+
+        .flow-diagram {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .flow-item {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .flow-item::after {
+            content: '\f061';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: -25px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #667eea;
+            font-size: 1.5em;
+        }
+
+        .flow-item:last-child::after {
+            display: none;
+        }
+
+        .flow-item h4 {
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .flow-item p {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .governance-section {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .functions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .function-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            border-left: 4px solid #4facfe;
+            transition: all 0.3s ease;
+        }
+
+        .function-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .function-card h4 {
+            color: #4facfe;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .environment-section {
+            margin: 30px 0;
+        }
+
+        .environment-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .environment-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            border: 2px solid #e9ecef;
+        }
+
+        .environment-card h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .environment-list {
+            list-style: none;
+        }
+
+        .environment-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .environment-list li:last-child {
+            border-bottom: none;
+        }
+
+        .environment-list i {
+            color: #667eea;
+            width: 20px;
+        }
+
+        .product-section {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .lifecycle-diagram {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            border: 2px solid #e9ecef;
+        }
+
+        .lifecycle-stages {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin: 40px 0;
+        }
+
+        .lifecycle-stages::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2, #667eea);
+        }
+
+        .stage {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stage-circle {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            color: white;
+            font-weight: 700;
+        }
+
+        .stage h5 {
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .stage p {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .comparison-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .value-metrics {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            border-radius: 15px;
+            padding: 30px;
+            color: white;
+            margin: 30px 0;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .metric-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .metric-card i {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+
+        .metric-card h4 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        .metric-card p {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .section-tabs {
+                flex-direction: column;
+            }
+
+            .system-flow {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .system-flow::before {
+                display: none;
+            }
+
+            .flow-diagram {
+                grid-template-columns: 1fr;
+            }
+
+            .flow-item::after {
+                display: none;
+            }
+
+            .environment-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .lifecycle-stages {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .lifecycle-stages::before {
+                display: none;
+            }
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #ffd43b, #fab005);
+            color: #333;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-weight: 600;
+        }
+    </style>
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-book"></i> PMBOK Guide 7th Edition</h1>
+            <p>The Standard for Project Management: Sections 1 & 2 - A Comprehensive Visualization</p>
+        </div>
+
+        <div class="section-tabs">
+            <div class="tab active" onclick="switchTab('section1')">
+                <i class="fas fa-info-circle"></i> Section 1: Introduction
+            </div>
+            <div class="tab" onclick="switchTab('section2')">
+                <i class="fas fa-cogs"></i> Section 2: System for Value Delivery
+            </div>
+        </div>
+
+        <div class="content-area">
+            <!-- Section 1: Introduction -->
+            <div id="section1" class="section-content active">
+                <div class="intro-card">
+                    <h2><i class="fas fa-rocket"></i> Section 1: Introduction</h2>
+                    <p>The Standard for Project Management provides a foundation for understanding project management and how it enables intended outcomes. This standard applies universally regardless of industry, location, size, or delivery approach, describing the system within which projects operate.</p>
+                </div>
+
+                <h3 style="color: #667eea; font-size: 1.8em; margin: 30px 0;">
+                    <i class="fas fa-bullseye"></i> Purpose of the Standard
+                </h3>
+                <div class="concept-grid">
+                    <div class="concept-card">
+                        <h3><i class="fas fa-universal"></i> Universal Application</h3>
+                        <p>Applies regardless of industry, location, size, or delivery approach. Provides consistent framework for all project management contexts.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h3><i class="fas fa-sitemap"></i> System Context</h3>
+                        <p>Describes the system within which projects operate, including governance, functions, environment, and product management considerations.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h3><i class="fas fa-trophy"></i> Outcome Focus</h3>
+                        <p>Provides basis for understanding how project management enables intended outcomes and delivers value to stakeholders.</p>
+                    </div>
+                </div>
+
+                <h3 style="color: #667eea; font-size: 1.8em; margin: 30px 0;">
+                    <i class="fas fa-key"></i> Key Terms and Concepts
+                </h3>
+                <div class="concept-grid">
+                    <div class="concept-card">
+                        <h3><i class="fas fa-flag-checkered"></i> Outcome</h3>
+                        <p>An end result of a process or project. The ultimate measure of project success and value delivery.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h3><i class="fas fa-layer-group"></i> Portfolio</h3>
+                        <p>Projects, programs, subsidiary portfolios, and operations managed as a group to achieve strategic objectives.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h3><i class="fas fa-box"></i> Product</h3>
+                        <p>An artifact that is produced and can be either an end item in itself or a component item.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h3><i class="fas fa-project-diagram"></i> Program</h3>
+                        <p>Related projects, subsidiary programs managed in a coordinated manner to obtain benefits not available from managing them individually.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h3><i class="fas fa-tasks"></i> Project</h3>
+                        <p>A temporary endeavor undertaken to create a unique product, service, or result.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h3><i class="fas fa-tools"></i> Project Management</h3>
+                        <p>The application of knowledge, skills, tools, and techniques to project activities to meet project requirements.</p>
+                    </div>
+                </div>
+
+                <h3 style="color: #667eea; font-size: 1.8em; margin: 30px 0;">
+                    <i class="fas fa-users"></i> Audience for the Standard
+                </h3>
+                <div class="highlight">
+                    This standard serves diverse stakeholders involved in or affected by project management, from practitioners to executives.
+                </div>
+                <div class="audience-grid">
+                    <div class="audience-card">
+                        <i class="fas fa-user-tie"></i>
+                        <h4>Project Practitioners</h4>
+                        <p>Professionals responsible for delivering projects</p>
+                    </div>
+                    <div class="audience-card">
+                        <i class="fas fa-briefcase"></i>
+                        <h4>Consultants</h4>
+                        <p>Advisors providing project management expertise</p>
+                    </div>
+                    <div class="audience-card">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h4>Educators & Students</h4>
+                        <p>Teaching and learning project management</p>
+                    </div>
+                    <div class="audience-card">
+                        <i class="fas fa-handshake"></i>
+                        <h4>Sponsors & Vendors</h4>
+                        <p>Supporting and supplying project resources</p>
+                    </div>
+                    <div class="audience-card">
+                        <i class="fas fa-building"></i>
+                        <h4>Portfolio/Program Managers</h4>
+                        <p>Managing multiple projects and strategic initiatives</p>
+                    </div>
+                    <div class="audience-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h4>Product Managers</h4>
+                        <p>Focus on delivering value through products</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: System for Value Delivery -->
+            <div id="section2" class="section-content">
+                <div class="intro-card">
+                    <h2><i class="fas fa-cogs"></i> Section 2: A System for Value Delivery</h2>
+                    <p>A comprehensive framework through which organizations deliver value to stakeholders, encompassing portfolios, programs, projects, and operations working together to achieve organizational goals.</p>
+                </div>
+
+                <h3 style="color: #667eea; font-size: 1.8em; margin: 30px 0;">
+                    <i class="fas fa-star"></i> Creating Value
+                </h3>
+                <div class="value-system">
+                    <h3>How Projects Deliver Value</h3>
+                    <div class="concept-grid">
+                        <div class="concept-card">
+                            <h3><i class="fas fa-lightbulb"></i> New Products/Services</h3>
+                            <p>Creating innovative products, services, or results that meet customer needs and market demands.</p>
+                        </div>
+                        <div class="concept-card">
+                            <h3><i class="fas fa-heart"></i> Social Impact</h3>
+                            <p>Creating positive social or environmental contributions that benefit communities and society.</p>
+                        </div>
+                        <div class="concept-card">
+                            <h3><i class="fas fa-rocket"></i> Efficiency Gains</h3>
+                            <p>Improving efficiency, productivity, effectiveness, or responsiveness in organizational processes.</p>
+                        </div>
+                        <div class="concept-card">
+                            <h3><i class="fas fa-sync"></i> Organizational Change</h3>
+                            <p>Enabling the changes needed to facilitate organizational transition to desired future state.</p>
+                        </div>
+                        <div class="concept-card">
+                            <h3><i class="fas fa-infinity"></i> Sustaining Benefits</h3>
+                            <p>Sustaining benefits enabled by previous programs, projects, or business operations.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="color: #667eea; font-size: 1.8em; margin: 30px 0;">
+                    <i class="fas fa-project-diagram"></i> Value Delivery Components
+                </h3>
+                <div class="system-diagram">
+                    <div class="system-flow">
+                        <div class="system-component">
+                            <i class="fas fa-folder-open"></i>
+                            <h4>Portfolios</h4>
+                        </div>
+                        <div class="system-component">
+                            <i class="fas fa-layer-group"></i>
+                            <h4>Programs</h4>
+                        </div>
+                        <div class="system-component">
+                            <i class="fas fa-tasks"></i>
+                            <h4>Projects</h4>
+                        </div>
+                        <div class="system-component">
+                            <i class="fas fa-cogs"></i>
+                            <h4>Operations</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="color: #667eea; font-size: 1.8em; margin: 30px 0;">
+                    <i class="fas fa-exchange-alt"></i> Information Flow in Value Delivery System
+                </h3>
+                <div class="info-flow">
+                    <h3 style="text-align: center; color: #667eea; margin-bottom: 30px;">
+                        Bidirectional Information Flow
+                    </h3>
+                    <div class="flow-diagram">
+                        <div class="flow-item">
+                            <h4><i class="fas fa-crown"></i> Senior Leadership</h4>
+                            <p>Strategic direction & goals</p>
+                        </div>
+                        <div class="flow-item">
+                            <h4><i class="fas fa-folder-open"></i> Portfolios</h4>
+                            <p>Strategic alignment & prioritization</p>
+                        </div>
+                        <div class="flow-item">
+                            <h4><i class="fas fa-layer-group"></i> Programs</h4>
+                            <p>Benefits coordination & dependencies</p>
+                        </div>
+                        <div class="flow-item">
+                            <h4><i class="fas fa-tasks"></i> Projects</h4>
+                            <p>Deliverables & performance data</p>
+                        </div>
+                        <div class="flow-item">
+                            <h4><i class="fas fa-cogs"></i> Operations</h4>
+                            <p>Sustainment & feedback loop</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="color: #667eea; font-size: 1.8em; margin: 30px 0;">
+                    <i class="fas fa-balance-scale"></i> Organizational Governance Systems
+                </h3>
+                <div class="governance-section">
+                    <p style="font-size: 1.1em; margin-bottom: 30px;">The governance system provides a framework with functions and processes that guide activities, working with the value delivery system to enable smooth workflow and manage issues.</p>
+                    
+                    <div class="concept-grid">
+                        <div class="concept-card">
+                            <h3><i class="fas fa-gavel"></i> Oversight Framework</h3>
+                            <p>Provides integrated structure for evaluating changes, issues, and risks across portfolio objectives, program benefits, and project deliverables.</p>
+                        </div>
+                        <div class="concept-card">
+                            <h3><i class="fas fa-chart-line"></i> Performance Monitoring</h3>
+                            <p>Ensures alignment with strategic goals and monitors progress across all value delivery components.</p>
+                        </div>
+                        <div class="concept-card">
+                            <h3><i class="fas fa-shield-alt"></i> Risk Management</h3>
+                            <p>Coordinates risk responses and ensures appropriate risk appetite and threshold adherence.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="color: #667eea; font-size: 1.8em; margin: 30px 0;">
+                    <i class="fas fa-users-cog"></i> Functions Associated with Projects
+                </h3>
+                <p style="font-size: 1.1em; margin-bottom: 20px;">People drive project delivery by fulfilling necessary functions for the project to run effectively and efficiently.</p>
+                <div class="functions-grid">
+                    <div class="function-card">
+                        <h4><i class="fas fa-eye"></i> Oversight & Coordination</h4>
+                        <p>Providing governance and ensuring alignment with organizational objectives.</p>
+                    </div>
+                    <div class="function-card">
+                        <h4><i class="fas fa-bullseye"></i> Present Objectives</h4>
+                        <p>Communicating goals and providing feedback on progress and outcomes.</p>
+                    </div>
+                    <div class="function-card">
+                        <h4><i class="fas fa-hands-helping"></i> Facilitate & Support</h4>
+                        <p>Enabling team success through resources, guidance, and obstacle removal.</p>
+                    </div>
+                    <div class="function-card">
+                        <h4><i class="fas fa-hammer"></i> Perform Work</h4>
+                        <p>Executing project tasks and contributing insights from expertise.</p>
+                    </div>
+                    <div class="function-card">
+                        <h4><i class="fas fa-brain"></i> Apply Expertise</h4>
+                        <p>Bringing specialized knowledge and skills to solve project challenges.</p>
+                    </div>
+                    <div class="function-card">
+                        <h4><i class="fas fa-compass"></i> Business Direction</h4>
+                        <p>Providing strategic insight and ensuring business alignment.</p>
+                    </div>
+                    <div class="function-card">
+                        <h4><i class="fas fa-boxes"></i> Provide Resources</h4>
+                        <p>Supplying necessary tools, funding, and personnel for project success.</p>
+                    </div>
+                    <div class="function-card">
+                        <h4><i class="fas fa-balance-scale"></i> Maintain Governance</h4>
+                        <p>Ensuring compliance with policies, procedures, and standards.</p>
+                    </div>
+                </div>
+
+                <h3 style="color: #667eea; font-size: 1.8em; margin: 30px 0;">
+                    <i class="fas fa-globe"></i> The Project Environment
+                </h3>
+                <div class="environment-section">
+                    <div class="environment-grid">
+                        <div class="environment-card">
+                            <h3><i class="fas fa-building"></i> Internal Environment</h3>
+                            <ul class="environment-list">
+                                <li><i class="fas fa-check"></i> Process, Data & Knowledge Assets</li>
+                                <li><i class="fas fa-check"></i> Organizational Culture</li>
+                                <li><i class="fas fa-check"></i> Geographic Distribution of Facilities</li>
+                                <li><i class="fas fa-check"></i> Employee Capabilities</li>
+                                <li><i class="fas fa-check"></i> Organizational Structure</li>
+                                <li><i class="fas fa-check"></i> Existing Infrastructure</li>
+                            </ul>
+                        </div>
+                        <div class="environment-card">
+                            <h3><i class="fas fa-cloud"></i> External Environment</h3>
+                            <ul class="environment-list">
+                                <li><i class="fas fa-check"></i> Market Conditions</li>
+                                <li><i class="fas fa-check"></i> Regulations & Rules</li>
+                                <li><i class="fas fa-check"></i> Industry Standards</li>
+                                <li><i class="fas fa-check"></i> Economic & Financial Considerations</li>
+                                <li><i class="fas fa-check"></i> Political & Social Conditions</li>
+                                <li><i class="fas fa-check"></i> Competitive Landscape</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="color: #667eea; font-size: 1.8em; margin: 30px 0;">
+                    <i class="fas fa-box"></i> Product Management Considerations
+                </h3>
+                <div class="product-section">
+                    <p style="font-size: 1.1em; margin-bottom: 30px;">Product management involves integrating people, data, processes, and business systems to create and maintain products throughout their lifecycle. Understanding the relationship between project and product management provides valuable context.</p>
+
+                    <h4 style="color: #4facfe; margin-bottom: 20px;">Product Lifecycle Integration</h4>
+                    <div class="lifecycle-diagram">
+                        <div class="lifecycle-stages">
+                            <div class="stage">
+                                <div class="stage-circle">1</div>
+                                <h5>Introduction</h5>
+                                <p>Market entry & initial adoption</p>
+                            </div>
+                            <div class="stage">
+                                <div class="stage-circle">2</div>
+                                <h5>Growth</h5>
+                                <p>Market expansion & feature enhancements</p>
+                            </div>
+                            <div class="stage">
+                                <div class="stage-circle">3</div>
+                                <h5>Maturity</h5>
+                                <p>Market saturation & optimization</p>
+                            </div>
+                            <div class="stage">
+                                <div class="stage-circle">4</div>
+                                <h5>Retirement</h5>
+                                <p>Phase-out & replacement planning</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="highlight">
+                        <i class="fas fa-info-circle"></i> Product management can initiate programs or projects at any point in the product lifecycle to create or enhance specific product components.
+                    </div>
+
+                    <h4 style="color: #4facfe; margin: 20px 0;">Project-Product Relationship</h4>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Aspect</th>
+                                <th>Project Management</th>
+                                <th>Product Management</th>
+                                <th>Integration Points</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Focus</strong></td>
+                                <td>Temporary endeavor with defined start/end</td>
+                                <td>Ongoing product lifecycle management</td>
+                                <td>Projects create/enhance product components</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Timeline</strong></td>
+                                <td>Fixed duration based on deliverables</td>
+                                <td>Continuous through product lifecycle</td>
+                                <td>Programs coordinate multiple projects</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Success Metrics</strong></td>
+                                <td>On time, budget, scope completion</td>
+                                <td>Market success, user satisfaction, revenue</td>
+                                <td>Value realization for stakeholders</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Examples</strong></td>
+                                <td>Initial creation, major enhancements, retirement</td>
+                                <td>Feature additions, maintenance, optimization</td>
+                                <td>Strategic alignment & benefit realization</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3 style="color: #667eea; font-size: 1.8em; margin: 30px 0;">
+                    <i class="fas fa-chart-line"></i> Value Metrics and Measurement
+                </h3>
+                <div class="value-metrics">
+                    <h3 style="text-align: center; margin-bottom: 30px;">Measuring Project Value</h3>
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <i class="fas fa-percentage"></i>
+                            <h4>Return on Investment (ROI)</h4>
+                            <p>(Benefits - Costs) / Costs × 100</p>
+                        </div>
+                        <div class="metric-card">
+                            <i class="fas fa-calculator"></i>
+                            <h4>Net Present Value (NPV)</h4>
+                            <p>Sum of discounted cash flows</p>
+                        </div>
+                        <div class="metric-card">
+                            <i class="fas fa-balance-scale"></i>
+                            <h4>Benefit-Cost Ratio</h4>
+                            <p>Total Benefits / Total Costs</p>
+                        </div>
+                        <div class="metric-card">
+                            <i class="fas fa-clock"></i>
+                            <h4>Payback Period</h4>
+                            <p>Time to recover initial investment</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(sectionId) {
+            // Update tabs
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Update content
+            const contents = document.querySelectorAll('.section-content');
+            contents.forEach(content => content.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+        }
+
+        // Add smooth scrolling and animation effects
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate elements on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all cards
+            document.querySelectorAll('.concept-card, .function-card, .environment-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>

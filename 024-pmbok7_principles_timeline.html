@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>PMBOK 7th Edition — 12 Principles Across Project Lifecycle</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --bg: #ffffff;
+    --ink: #18202a;
+    --muted: #5b6b7a;
+    --accent: #215cdc;
+    --band: #eef3ff;
+    --line: #dfe6f3;
+    --foundation: #d4e6f1;
+    --relational: #d5f4e6;
+    --strategic: #fdebd0;
+    --execution: #fadbd8;
+    --realization: #e8daef;
+  }
+  @media print {
+    @page { size: landscape; margin: 0.5in; }
+  }
+  * {
+    box-sizing: border-box;
+  }
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    line-height: 1.4;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+  header {
+    border: 2px solid var(--line);
+    background: var(--band);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+  }
+  header h1 {
+    font-size: 24px;
+    margin: 0 0 8px 0;
+    color: var(--accent);
+  }
+  header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  
+  .timeline-container {
+    position: relative;
+    margin: 30px 0;
+  }
+  
+  /* Phase headers */
+  .phases {
+    display: grid;
+    grid-template-columns: 120px repeat(5, 1fr);
+    gap: 2px;
+    margin-bottom: 10px;
+  }
+  .phase-label {
+    background: var(--accent);
+    color: white;
+    text-align: center;
+    padding: 12px 8px;
+    font-weight: 600;
+    font-size: 13px;
+    border-radius: 6px;
+  }
+  .phase-label.empty {
+    background: transparent;
+  }
+  .phase-initiation { background: #1e5a8e; }
+  .phase-planning { background: #2874a6; }
+  .phase-execution { background: #3498db; }
+  .phase-monitoring { background: #5dade2; }
+  .phase-closing { background: #85c1e9; }
+  
+  /* Principle rows */
+  .principle-row {
+    display: grid;
+    grid-template-columns: 120px repeat(5, 1fr);
+    gap: 2px;
+    margin-bottom: 2px;
+    align-items: stretch;
+  }
+  .principle-name {
+    background: var(--line);
+    padding: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    border-radius: 4px 0 0 4px;
+  }
+  .principle-name .number {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    background: var(--accent);
+    color: white;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 22px;
+    font-size: 11px;
+    margin-right: 8px;
+    flex-shrink: 0;
+  }
+  
+  .activity-cell {
+    background: #f9fafb;
+    padding: 8px;
+    font-size: 11px;
+    line-height: 1.3;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+  }
+  .activity-cell:hover {
+    border-color: var(--accent);
+    box-shadow: 0 2px 8px rgba(33,92,220,0.15);
+    transform: translateY(-1px);
+  }
+  .activity-cell.high {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-weight: 500;
+  }
+  .activity-cell.medium {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+  }
+  .activity-cell.low {
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+    color: #333;
+  }
+  .activity-cell.continuous {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+    font-weight: 500;
+  }
+  
+  /* Color coding by principle type */
+  .principle-row.foundation .principle-name { background: var(--foundation); border-left: 4px solid #2874a6; }
+  .principle-row.relational .principle-name { background: var(--relational); border-left: 4px solid #117864; }
+  .principle-row.strategic .principle-name { background: var(--strategic); border-left: 4px solid #d68910; }
+  .principle-row.execution .principle-name { background: var(--execution); border-left: 4px solid #943126; }
+  .principle-row.realization .principle-name { background: var(--realization); border-left: 4px solid #6c3483; }
+  
+  /* Legend */
+  .legend {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 30px 0 20px 0;
+    padding: 16px;
+    background: #f9fafb;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .legend-box {
+    width: 30px;
+    height: 20px;
+    border-radius: 4px;
+  }
+  .legend-box.continuous { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+  .legend-box.high { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+  .legend-box.medium { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+  .legend-box.low { background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); }
+  
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  
+  .note {
+    background: #fffbea;
+    border: 1px solid #f4c430;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin: 20px 0;
+    font-size: 13px;
+  }
+  .note strong {
+    color: #d68910;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>PMBOK Guide (7th Edition) — 12 Principles Across the Project Lifecycle</h1>
+  <p>
+    How the 12 project management principles apply and evolve from Initiation through Closing. 
+    Intensity indicates emphasis: <strong>Continuous</strong> (always active), <strong>High</strong> (critical focus), 
+    <strong>Medium</strong> (moderate focus), <strong>Low</strong> (foundational/monitoring).
+  </p>
+</header>
+
+<div class="note">
+  <strong>💡 How to read this timeline:</strong> Each principle is color-coded by layer (Foundation, Relational, Strategic, Execution, Realization). 
+  Hover over cells to see full details. The gradient intensity shows how much emphasis each principle receives in that phase.
+  All principles are active throughout—the intensity reflects where they're most critical.
+</div>
+
+<div class="timeline-container">
+  <!-- Phase Headers -->
+  <div class="phases">
+    <div class="phase-label empty"></div>
+    <div class="phase-label phase-initiation">Initiation</div>
+    <div class="phase-label phase-planning">Planning</div>
+    <div class="phase-label phase-execution">Execution</div>
+    <div class="phase-label phase-monitoring">Monitoring & Controlling</div>
+    <div class="phase-label phase-closing">Closing</div>
+  </div>
+
+  <!-- Principle 1: Stewardship -->
+  <div class="principle-row foundation">
+    <div class="principle-name">
+      <span class="number">1</span>
+      <span>Stewardship</span>
+    </div>
+    <div class="activity-cell continuous">Establish ethical foundation, governance, compliance baseline</div>
+    <div class="activity-cell continuous">Define resource stewardship plans, risk appetite, sustainability practices</div>
+    <div class="activity-cell continuous">Model integrity, protect people & assets, manage resources responsibly</div>
+    <div class="activity-cell continuous">Monitor compliance, ethical decisions, stakeholder trust</div>
+    <div class="activity-cell continuous">Document lessons, ensure ethical handover, long-term impact review</div>
+  </div>
+
+  <!-- Principle 2: Collaborative Team -->
+  <div class="principle-row relational">
+    <div class="principle-name">
+      <span class="number">2</span>
+      <span>Collaborative Team</span>
+    </div>
+    <div class="activity-cell high">Form team, establish psychological safety, set collaboration norms</div>
+    <div class="activity-cell high">Co-create plans, build trust, define working agreements</div>
+    <div class="activity-cell continuous">Daily collaboration, pair work, mob sessions, open communication</div>
+    <div class="activity-cell medium">Team retrospectives, conflict resolution, continuous improvement</div>
+    <div class="activity-cell medium">Celebrate success, team reflection, knowledge transfer</div>
+  </div>
+
+  <!-- Principle 3: Stakeholder Engagement -->
+  <div class="principle-row relational">
+    <div class="principle-name">
+      <span class="number">3</span>
+      <span>Stakeholder Engagement</span>
+    </div>
+    <div class="activity-cell high">Identify stakeholders, analyze needs/influence, engagement strategy</div>
+    <div class="activity-cell high">Validate requirements, co-create acceptance criteria, communication plan</div>
+    <div class="activity-cell continuous">Regular demos, feedback sessions, expectation management</div>
+    <div class="activity-cell medium">Review performance, adjust engagement, manage change requests</div>
+    <div class="activity-cell high">Transition planning, acceptance sign-off, benefits realization handover</div>
+  </div>
+
+  <!-- Principle 4: Focus on Value -->
+  <div class="principle-row strategic">
+    <div class="principle-name">
+      <span class="number">4</span>
+      <span>Focus on Value</span>
+    </div>
+    <div class="activity-cell high">Define value measures, business case, intended outcomes & benefits</div>
+    <div class="activity-cell high">Prioritize by value, plan benefit realization, outcome metrics</div>
+    <div class="activity-cell continuous">Deliver highest-value work first, validate outcomes, pivot if needed</div>
+    <div class="activity-cell high">Track value delivery, measure outcomes vs. plan, reprioritize</div>
+    <div class="activity-cell high">Validate benefits realized, transition to sustainment, final value assessment</div>
+  </div>
+
+  <!-- Principle 5: Systems Thinking -->
+  <div class="principle-row strategic">
+    <div class="principle-name">
+      <span class="number">5</span>
+      <span>Systems Thinking</span>
+    </div>
+    <div class="activity-cell high">Map system context, dependencies, organizational & external factors</div>
+    <div class="activity-cell high">Dependency planning, integration points, holistic risk assessment</div>
+    <div class="activity-cell medium">Coordinate across systems, manage interfaces, feedback loops</div>
+    <div class="activity-cell medium">Monitor system interactions, emergent behavior, cross-project impacts</div>
+    <div class="activity-cell medium">System handover, integration with operations, portfolio feedback</div>
+  </div>
+
+  <!-- Principle 6: Leadership -->
+  <div class="principle-row foundation">
+    <div class="principle-name">
+      <span class="number">6</span>
+      <span>Leadership</span>
+    </div>
+    <div class="activity-cell high">Cast vision, inspire team, align to strategy, servant leadership</div>
+    <div class="activity-cell high">Empower decision-making, coach, build shared commitment</div>
+    <div class="activity-cell continuous">Motivate, remove impediments, model behaviors, adaptive leadership</div>
+    <div class="activity-cell medium">Navigate change, lead through conflict, maintain morale</div>
+    <div class="activity-cell medium">Recognize contributions, celebrate, reflect on leadership lessons</div>
+  </div>
+
+  <!-- Principle 7: Tailor -->
+  <div class="principle-row execution">
+    <div class="principle-name">
+      <span class="number">7</span>
+      <span>Tailor</span>
+    </div>
+    <div class="activity-cell high">Assess context, select approach (predictive/agile/hybrid), tailor governance</div>
+    <div class="activity-cell high">Adapt processes, artifacts, tools, ceremonies to fit project needs</div>
+    <div class="activity-cell medium">Continuously refine practices based on feedback and learning</div>
+    <div class="activity-cell low">Validate tailoring effectiveness, adjust if needed</div>
+    <div class="activity-cell low">Document tailoring decisions, lessons for future projects</div>
+  </div>
+
+  <!-- Principle 8: Quality -->
+  <div class="principle-row execution">
+    <div class="principle-name">
+      <span class="number">8</span>
+      <span>Build Quality In</span>
+    </div>
+    <div class="activity-cell medium">Define quality standards, acceptance criteria, QA approach</div>
+    <div class="activity-cell high">Quality planning, prevention practices (reviews, TDD, design quality)</div>
+    <div class="activity-cell continuous">Continuous testing, peer review, Definition of Done, defect prevention</div>
+    <div class="activity-cell high">Quality audits, retrospectives, root cause analysis, process improvement</div>
+    <div class="activity-cell medium">Final quality validation, lessons learned on quality practices</div>
+  </div>
+
+  <!-- Principle 9: Navigate Complexity -->
+  <div class="principle-row execution">
+    <div class="principle-name">
+      <span class="number">9</span>
+      <span>Navigate Complexity</span>
+    </div>
+    <div class="activity-cell high">Assess complexity (system, behavioral, tech), simplify scope</div>
+    <div class="activity-cell high">Decompose work, visualize dependencies, plan for uncertainty</div>
+    <div class="activity-cell continuous">Iterative delivery, experiments, transparency, manage emergence</div>
+    <div class="activity-cell medium">Monitor complexity signals, adjust approach, visual management</div>
+    <div class="activity-cell low">Reflect on complexity lessons, document strategies that worked</div>
+  </div>
+
+  <!-- Principle 10: Risk -->
+  <div class="principle-row execution">
+    <div class="principle-name">
+      <span class="number">10</span>
+      <span>Optimize Risk</span>
+    </div>
+    <div class="activity-cell high">Initial risk assessment, risk appetite, major threat & opportunity ID</div>
+    <div class="activity-cell high">Risk planning, response strategies, reserves, contingency plans</div>
+    <div class="activity-cell continuous">Continuous risk identification, monitoring, response execution</div>
+    <div class="activity-cell high">Risk reviews, update risk register, trigger contingencies, escalate</div>
+    <div class="activity-cell medium">Final risk review, transition residual risks, risk lessons learned</div>
+  </div>
+
+  <!-- Principle 11: Adaptability & Resiliency -->
+  <div class="principle-row execution">
+    <div class="principle-name">
+      <span class="number">11</span>
+      <span>Adaptability & Resiliency</span>
+    </div>
+    <div class="activity-cell medium">Build flexibility into plans, establish feedback mechanisms</div>
+    <div class="activity-cell medium">Rolling-wave planning, buffers, scenario planning, loose coupling</div>
+    <div class="activity-cell continuous">Rapid pivots, respond to change, absorb shocks, fast recovery</div>
+    <div class="activity-cell high">Adjust plans based on reality, resilience in face of disruption</div>
+    <div class="activity-cell medium">Reflect on adaptability, document resilience practices</div>
+  </div>
+
+  <!-- Principle 12: Enable Change -->
+  <div class="principle-row realization">
+    <div class="principle-name">
+      <span class="number">12</span>
+      <span>Enable Change</span>
+    </div>
+    <div class="activity-cell medium">Stakeholder readiness assessment, change impact analysis</div>
+    <div class="activity-cell high">Change management plan, training strategy, communication, readiness activities</div>
+    <div class="activity-cell high">Deliver change incrementally, user training, adoption support</div>
+    <div class="activity-cell high">Monitor adoption, address resistance, reinforce new behaviors</div>
+    <div class="activity-cell continuous">Transition to operations, sustainment plan, ongoing support & optimization</div>
+  </div>
+
+</div>
+
+<div class="legend">
+  <div class="legend-item">
+    <div class="legend-box continuous"></div>
+    <span><strong>Continuous:</strong> Always active throughout phase</span>
+  </div>
+  <div class="legend-item">
+    <div class="legend-box high"></div>
+    <span><strong>High:</strong> Critical focus in this phase</span>
+  </div>
+  <div class="legend-item">
+    <div class="legend-box medium"></div>
+    <span><strong>Medium:</strong> Moderate emphasis</span>
+  </div>
+  <div class="legend-item">
+    <div class="legend-box low"></div>
+    <span><strong>Low:</strong> Foundational/monitoring level</span>
+  </div>
+</div>
+
+<section style="margin-top: 30px; padding: 16px; background: #f9fafb; border-radius: 8px; border: 1px solid #dfe6f3;">
+  <h2 style="font-size: 18px; margin-bottom: 12px; color: #215cdc;">Key Insights</h2>
+  <ul style="margin: 0; padding-left: 20px; font-size: 13px; line-height: 1.6;">
+    <li><strong>Stewardship (P1)</strong> and <strong>Stakeholder Engagement (P3)</strong> are continuous—active from start to finish.</li>
+    <li><strong>Collaborative Team (P2)</strong> peaks in Initiation and Planning (forming, norming) and Execution (performing).</li>
+    <li><strong>Focus on Value (P4)</strong> is highest in Initiation (define), Planning (prioritize), Monitoring (track), and Closing (validate).</li>
+    <li><strong>Tailor (P7)</strong> and <strong>Navigate Complexity (P9)</strong> are critical early (Initiation/Planning) to set approach.</li>
+    <li><strong>Quality (P8)</strong> and <strong>Risk (P10)</strong> are continuous but peak during Execution and Monitoring.</li>
+    <li><strong>Enable Change (P12)</strong> intensifies from Planning through Closing as adoption and transition activities ramp up.</li>
+    <li><strong>Adaptability (P11)</strong> is most critical during Execution and Monitoring when responding to reality and change.</li>
+  </ul>
+</section>
+
+<footer>
+  PMBOK Guide 7th Edition — Section 3: The 12 Principles • Timeline Visualization • Print to PDF (landscape mode) for training and reference
+</footer>
+
+</body>
+</html>

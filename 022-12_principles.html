@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>PMBOK 7th Edition — 12 Principles Interrelationships</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --bg: #ffffff;
+    --ink: #18202a;
+    --muted: #5b6b7a;
+    --accent: #215cdc;
+    --band: #eef3ff;
+    --line: #dfe6f3;
+  }
+  @media print {
+    @page { size: landscape; margin: 0.5in; }
+  }
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    line-height: 1.4;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+  header {
+    border: 2px solid var(--line);
+    background: var(--band);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+  }
+  header h1 {
+    font-size: 24px;
+    margin: 0 0 8px 0;
+    color: var(--accent);
+  }
+  header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .diagram-container {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 20px;
+    background: #fff;
+    margin-bottom: 20px;
+  }
+  .mermaid {
+    text-align: center;
+  }
+  .legend {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .legend-item {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  .legend-item h3 {
+    margin: 0 0 6px 0;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .legend-item p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .foundation { background: #d4e6f1; border-left: 4px solid #2874a6; }
+  .relational { background: #d5f4e6; border-left: 4px solid #117864; }
+  .strategic { background: #fdebd0; border-left: 4px solid #d68910; }
+  .execution { background: #fadbd8; border-left: 4px solid #943126; }
+  .realization { background: #e8daef; border-left: 4px solid #6c3483; }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  .instructions {
+    background: #fffbea;
+    border: 1px solid #f4c430;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    font-size: 13px;
+  }
+  .instructions strong {
+    color: #d68910;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>PMBOK Guide (7th Edition) — 12 Principles Interrelationships</h1>
+  <p>
+    Visual map showing how the 12 project management principles reinforce and interconnect across five layers: 
+    <strong>Foundation</strong> (ethics & behavior), 
+    <strong>Relational</strong> (people & engagement), 
+    <strong>Strategic</strong> (purpose & context), 
+    <strong>Execution</strong> (how work gets done), and 
+    <strong>Realization</strong> (enabling change).
+  </p>
+</header>
+
+<div class="instructions">
+  <strong>💡 Tip:</strong> Solid arrows show direct influence; dashed arrows show modeling/guidance. 
+  Hover over nodes for full principle names. Print to PDF via browser (Ctrl+P / Cmd+P) in landscape mode.
+</div>
+
+<div class="diagram-container">
+  <div class="mermaid">
+graph TB
+    subgraph Foundation["Foundation Layer: Ethics & Behavior"]
+        P1["Principle 1:<br/>Stewardship<br/>(Integrity, Care, Trust)"]
+        P6["Principle 6:<br/>Leadership<br/>(Vision, Motivation, Ethics)"]
+    end
+
+    subgraph Relational["Relational Layer: People & Engagement"]
+        P2["Principle 2:<br/>Collaborative Team<br/>(Psychological Safety, Shared Ownership)"]
+        P3["Principle 3:<br/>Stakeholder Engagement<br/>(Tailored, Two-Way Communication)"]
+    end
+
+    subgraph Strategic["Strategic Layer: Purpose & Context"]
+        P4["Principle 4:<br/>Focus on Value<br/>(Outcomes, Benefits, Realization)"]
+        P5["Principle 5:<br/>Systems Thinking<br/>(Interdependencies, Holistic View)"]
+    end
+
+    subgraph Execution["Execution Layer: How Work Gets Done"]
+        P7["Principle 7:<br/>Tailor Based on Context<br/>(Fit-for-Purpose Approach)"]
+        P8["Principle 8:<br/>Build Quality In<br/>(Prevention, Continuous Improvement)"]
+        P9["Principle 9:<br/>Navigate Complexity<br/>(Simplify, Iterate, Visualize)"]
+        P10["Principle 10:<br/>Optimize Risk Responses<br/>(Proactive, Balanced)"]
+        P11["Principle 11:<br/>Adaptability & Resiliency<br/>(Flexible, Rapid Recovery)"]
+    end
+
+    subgraph Realization["Realization Layer: Enabling Change"]
+        P12["Principle 12:<br/>Enable Change<br/>(Adoption, Transition, Sustainment)"]
+    end
+
+    %% Foundation influences everything
+    P1 -.->|"Models ethics & trust"| P2
+    P1 -.->|"Guides stakeholder care"| P3
+    P1 -.->|"Ensures responsible value pursuit"| P4
+    P6 -.->|"Inspires & aligns team"| P2
+    P6 -.->|"Influences & engages stakeholders"| P3
+    P6 -.->|"Champions vision & value"| P4
+
+    %% Relational enables strategic
+    P2 -->|"Co-creates & validates"| P4
+    P3 -->|"Defines & refines"| P4
+    P2 -->|"Surfaces interdependencies"| P5
+    P3 -->|"Maps system stakeholders"| P5
+
+    %% Strategic informs execution
+    P4 -->|"Prioritizes & guides"| P7
+    P4 -->|"Sets quality expectations"| P8
+    P5 -->|"Reveals complexity & dependencies"| P9
+    P5 -->|"Identifies systemic risks"| P10
+    P4 -->|"Drives need for adaptation"| P11
+
+    %% Execution practices reinforce each other
+    P7 <-->|"Context shapes quality approach"| P8
+    P7 <-->|"Context determines complexity strategy"| P9
+    P7 <-->|"Context influences risk appetite"| P10
+    P7 <-->|"Context requires adaptive planning"| P11
+    P9 -->|"Complexity triggers risk responses"| P10
+    P10 -->|"Risk informs adaptive actions"| P11
+    P8 -->|"Quality practices reduce risk"| P10
+    P11 -->|"Adaptability enables quality in change"| P8
+
+    %% Execution enables realization
+    P8 -->|"Quality deliverables enable adoption"| P12
+    P9 -->|"Simplification eases transition"| P12
+    P10 -->|"Risk mitigation supports change readiness"| P12
+    P11 -->|"Flexibility sustains change momentum"| P12
+
+    %% Realization feeds back to strategic
+    P12 -.->|"Validates value delivered"| P4
+    P12 -.->|"Informs system evolution"| P5
+
+    %% Cross-layer reinforcement
+    P6 -.->|"Leads through change"| P12
+    P2 -.->|"Collaborative adoption & sustainment"| P12
+
+    %% Styling
+    classDef foundation fill:#d4e6f1,stroke:#2874a6,stroke-width:2px,color:#000
+    classDef relational fill:#d5f4e6,stroke:#117864,stroke-width:2px,color:#000
+    classDef strategic fill:#fdebd0,stroke:#d68910,stroke-width:2px,color:#000
+    classDef execution fill:#fadbd8,stroke:#943126,stroke-width:2px,color:#000
+    classDef realization fill:#e8daef,stroke:#6c3483,stroke-width:2px,color:#000
+
+    class P1,P6 foundation
+    class P2,P3 relational
+    class P4,P5 strategic
+    class P7,P8,P9,P10,P11 execution
+    class P12 realization
+  </div>
+</div>
+
+<section>
+  <h2 style="font-size: 18px; margin-bottom: 12px; color: #215cdc;">Understanding the Five Layers</h2>
+  <div class="legend">
+    <div class="legend-item foundation">
+      <h3>Foundation Layer</h3>
+      <p><strong>Principles 1 & 6:</strong> Stewardship and Leadership set the ethical and behavioral foundation. They model integrity, trust, and vision across all other principles.</p>
+    </div>
+    <div class="legend-item relational">
+      <h3>Relational Layer</h3>
+      <p><strong>Principles 2 & 3:</strong> Collaborative Team Environment and Stakeholder Engagement build the human and social fabric. Enable co-creation and shared understanding.</p>
+    </div>
+    <div class="legend-item strategic">
+      <h3>Strategic Layer</h3>
+      <p><strong>Principles 4 & 5:</strong> Focus on Value provides purpose; Systems Thinking ensures holistic understanding of context, interdependencies, and outcomes.</p>
+    </div>
+    <div class="legend-item execution">
+      <h3>Execution Layer</h3>
+      <p><strong>Principles 7–11:</strong> Tailor, Quality, Complexity, Risk, and Adaptability describe <em>how</em> work is planned and delivered. Highly interconnected and context-dependent.</p>
+    </div>
+    <div class="legend-item realization">
+      <h3>Realization Layer</h3>
+      <p><strong>Principle 12:</strong> Enable Change bridges project delivery and organizational adoption. Ensures outputs become outcomes and benefits are sustained over time.</p>
+    </div>
+  </div>
+</section>
+
+<section style="margin-top: 30px; padding: 16px; background: #f9fafb; border-radius: 8px; border: 1px solid #dfe6f3;">
+  <h2 style="font-size: 18px; margin-bottom: 12px; color: #215cdc;">Key Relationship Patterns</h2>
+  <ul style="margin: 0; padding-left: 20px; font-size: 13px; line-height: 1.6;">
+    <li><strong>Foundation → All:</strong> Stewardship and Leadership influence every principle by modeling behavior and guiding decisions.</li>
+    <li><strong>Relational → Strategic:</strong> Collaboration and stakeholder engagement co-create value definitions and surface system interdependencies.</li>
+    <li><strong>Strategic → Execution:</strong> Value focus and systems thinking inform tailoring, quality standards, complexity navigation, risk appetite, and adaptive planning.</li>
+    <li><strong>Execution ↔ Execution:</strong> The five execution principles (7–11) are mutually reinforcing; tailoring influences all others, and quality/risk/adaptability form a tight feedback loop.</li>
+    <li><strong>Execution → Realization:</strong> Quality deliverables, simplified processes, risk mitigation, and flexibility enable successful change adoption and sustainment.</li>
+    <li><strong>Realization → Strategic (Feedback):</strong> Change outcomes validate value delivered and inform future system evolution and strategy.</li>
+    <li><strong>Cross-Layer:</strong> Leadership drives change (P6 → P12); Collaboration supports adoption (P2 → P12); all principles feed continuous learning.</li>
+  </ul>
+</section>
+
+<footer>
+  PMBOK Guide 7th Edition — Section 3: The 12 Principles • Diagram generated with Mermaid • Print to PDF (landscape mode) for sharing
+</footer>
+
+<!-- Mermaid runtime -->
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: "neutral",
+    securityLevel: "loose",
+    themeVariables: {
+      fontSize: "14px",
+      fontFamily: "Inter, Arial, sans-serif"
+    },
+    flowchart: {
+      useMaxWidth: true,
+      htmlLabels: true,
+      curve: "basis"
+    }
+  });
+</script>
+
+</body>
+</html>

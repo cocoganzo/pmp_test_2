@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>PMBOK 7th Edition — 12 Principles Concentric Circles</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --bg: #ffffff;
+    --ink: #18202a;
+    --muted: #5b6b7a;
+    --accent: #215cdc;
+    --band: #eef3ff;
+    --line: #dfe6f3;
+    --foundation: #2874a6;
+    --relational: #117864;
+    --strategic: #d68910;
+    --execution: #943126;
+    --realization: #6c3483;
+  }
+  @media print {
+    @page { size: landscape; margin: 0.5in; }
+  }
+  * {
+    box-sizing: border-box;
+  }
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    line-height: 1.4;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+  header {
+    border: 2px solid var(--line);
+    background: var(--band);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+  }
+  header h1 {
+    font-size: 24px;
+    margin: 0 0 8px 0;
+    color: var(--accent);
+  }
+  header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .note {
+    background: #fffbea;
+    border: 1px solid #f4c430;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin: 20px 0;
+    font-size: 13px;
+  }
+  .note strong {
+    color: #d68910;
+  }
+
+  .diagram-wrapper {
+    display: flex;
+    gap: 30px;
+    margin: 30px 0;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .circle-container {
+    flex: 1;
+    min-width: 600px;
+    position: relative;
+    aspect-ratio: 1;
+    max-width: 800px;
+  }
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Circle styles */
+  .circle {
+    fill: none;
+    stroke-width: 2;
+    transition: all 0.3s;
+  }
+  .circle:hover {
+    stroke-width: 4;
+    filter: drop-shadow(0 0 8px rgba(0,0,0,0.3));
+  }
+
+  /* Layer circles */
+  .layer-core { fill: #f8f9fa; stroke: #dee2e6; }
+  .layer-foundation { fill: #d4e6f1; stroke: var(--foundation); opacity: 0.3; }
+  .layer-relational { fill: #d5f4e6; stroke: var(--relational); opacity: 0.3; }
+  .layer-strategic { fill: #fdebd0; stroke: var(--strategic); opacity: 0.3; }
+  .layer-execution { fill: #fadbd8; stroke: var(--execution); opacity: 0.3; }
+  .layer-realization { fill: #e8daef; stroke: var(--realization); opacity: 0.3; }
+
+  /* Principle boxes */
+  .principle-box {
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .principle-box:hover {
+    transform: scale(1.05);
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.2));
+  }
+  .principle-box rect {
+    rx: 8;
+    ry: 8;
+  }
+  .principle-box.foundation rect { fill: var(--foundation); }
+  .principle-box.relational rect { fill: var(--relational); }
+  .principle-box.strategic rect { fill: var(--strategic); }
+  .principle-box.execution rect { fill: var(--execution); }
+  .principle-box.realization rect { fill: var(--realization); }
+
+  .principle-box text {
+    fill: white;
+    font-size: 11px;
+    font-weight: 600;
+    text-anchor: middle;
+    pointer-events: none;
+  }
+  .principle-number {
+    font-size: 14px !important;
+    font-weight: 700 !important;
+  }
+
+  /* Connection lines */
+  .connection-line {
+    stroke: #cbd5e0;
+    stroke-width: 1;
+    stroke-dasharray: 3,3;
+    opacity: 0.4;
+  }
+
+  /* Legend */
+  .legend-panel {
+    flex: 0 0 300px;
+    background: #f9fafb;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px;
+  }
+  .legend-panel h3 {
+    margin: 0 0 12px 0;
+    font-size: 16px;
+    color: var(--accent);
+  }
+  .legend-layer {
+    margin-bottom: 16px;
+  }
+  .legend-layer h4 {
+    margin: 0 0 6px 0;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .legend-color {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+  }
+  .legend-color.foundation { background: var(--foundation); }
+  .legend-color.relational { background: var(--relational); }
+  .legend-color.strategic { background: var(--strategic); }
+  .legend-color.execution { background: var(--execution); }
+  .legend-color.realization { background: var(--realization); }
+  .legend-layer ul {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+  .legend-layer li {
+    margin: 2px 0;
+  }
+
+  /* Info panel */
+  .info-panel {
+    background: white;
+    border: 2px solid var(--accent);
+    border-radius: 8px;
+    padding: 16px;
+    margin-top: 20px;
+    display: none;
+  }
+  .info-panel.active {
+    display: block;
+    animation: slideIn 0.3s ease-out;
+  }
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .info-panel h3 {
+    margin: 0 0 8px 0;
+    color: var(--accent);
+    font-size: 18px;
+  }
+  .info-panel p {
+    margin: 0 0 8px 0;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .info-panel ul {
+    margin: 8px 0 0 0;
+    padding-left: 20px;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .diagram-wrapper {
+      flex-direction: column;
+    }
+    .circle-container {
+      min-width: 100%;
+    }
+    .legend-panel {
+      flex: 1 1 100%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>PMBOK Guide (7th Edition) — 12 Principles: Concentric Model</h1>
+  <p>
+    The principles radiate from the core value focus, organized in five concentric layers: 
+    <strong>Foundation</strong> (ethics & behavior) at the center, 
+    <strong>Relational</strong> (people & engagement), 
+    <strong>Strategic</strong> (purpose & context), 
+    <strong>Execution</strong> (practices), and 
+    <strong>Realization</strong> (change) at the periphery.
+  </p>
+</header>
+
+<div class="note">
+  <strong>💡 How to use:</strong> Click any principle box to see detailed information below. 
+  The concentric model shows how principles build outward from core value delivery. 
+  Inner layers influence outer layers; outer layers operationalize inner layers.
+</div>
+
+<div class="diagram-wrapper">
+  <!-- SVG Diagram -->
+  <div class="circle-container">
+    <svg viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg">
+      <!-- Center point -->
+      <defs>
+        <filter id="shadow">
+          <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.3"/>
+        </filter>
+      </defs>
+
+      <!-- Concentric circles (layers) -->
+      <circle class="circle layer-realization" cx="400" cy="400" r="380" />
+      <circle class="circle layer-execution" cx="400" cy="400" r="300" />
+      <circle class="circle layer-strategic" cx="400" cy="400" r="220" />
+      <circle class="circle layer-relational" cx="400" cy="400" r="140" />
+      <circle class="circle layer-foundation" cx="400" cy="400" r="80" />
+      <circle class="circle layer-core" cx="400" cy="400" r="50" />
+
+      <!-- Core: Value -->
+      <text x="400" y="395" text-anchor="middle" font-size="14" font-weight="700" fill="#6c757d">VALUE</text>
+      <text x="400" y="412" text-anchor="middle" font-size="10" fill="#6c757d">DELIVERY</text>
+
+      <!-- Layer labels (rings) -->
+      <text x="400" y="335" text-anchor="middle" font-size="9" fill="#6c757d" opacity="0.6">Foundation</text>
+      <text x="400" y="255" text-anchor="middle" font-size="9" fill="#6c757d" opacity="0.6">Relational</text>
+      <text x="400" y="175" text-anchor="middle" font-size="9" fill="#6c757d" opacity="0.6">Strategic</text>
+      <text x="400" y="95" text-anchor="middle" font-size="9" fill="#6c757d" opacity="0.6">Execution</text>
+      <text x="400" y="15" text-anchor="middle" font-size="9" fill="#6c757d" opacity="0.6">Realization</text>
+
+      <!-- Connection lines from center to principles -->
+      <line class="connection-line" x1="400" y1="400" x2="400" y2="310" />
+      <line class="connection-line" x1="400" y1="400" x2="510" y2="310" />
+      <line class="connection-line" x1="400" y1="400" x2="290" y2="310" />
+      <line class="connection-line" x1="400" y1="400" x2="260" y2="400" />
+      <line class="connection-line" x1="400" y1="400" x2="540" y2="400" />
+      <line class="connection-line" x1="400" y1="400" x2="290" y2="230" />
+      <line class="connection-line" x1="400" y1="400" x2="510" y2="230" />
+      <line class="connection-line" x1="400" y1="400" x2="220" y2="320" />
+      <line class="connection-line" x1="400" y1="400" x2="580" y2="320" />
+      <line class="connection-line" x1="400" y1="400" x2="180" y2="220" />
+      <line class="connection-line" x1="400" y1="400" x2="620" y2="220" />
+      <line class="connection-line" x1="400" y1="400" x2="400" y2="50" />
+
+      <!-- Foundation Layer: Principles 1 & 6 -->
+      <g class="principle-box foundation" data-principle="1" onclick="showInfo(1)">
+        <rect x="345" y="285" width="110" height="50" filter="url(#shadow)" />
+        <text x="400" y="303" class="principle-number">P1</text>
+        <text x="400" y="316">Stewardship</text>
+        <text x="400" y="328" font-size="9" opacity="0.9">(Integrity, Care)</text>
+      </g>
+
+      <g class="principle-box foundation" data-principle="6" onclick="showInfo(6)">
+        <rect x="455" y="285" width="110" height="50" filter="url(#shadow)" />
+        <text x="510" y="303" class="principle-number">P6</text>
+        <text x="510" y="316">Leadership</text>
+        <text x="510" y="328" font-size="9" opacity="0.9">(Vision, Ethics)</text>
+      </g>
+
+      <!-- Relational Layer: Principles 2 & 3 -->
+      <g class="principle-box relational" data-principle="2" onclick="showInfo(2)">
+        <rect x="235" y="285" width="110" height="50" filter="url(#shadow)" />
+        <text x="290" y="303" class="principle-number">P2</text>
+        <text x="290" y="316">Collaborative</text>
+        <text x="290" y="328" font-size="9" opacity="0.9">Team</text>
+      </g>
+
+      <g class="principle-box relational" data-principle="3" onclick="showInfo(3)">
+        <rect x="205" y="375" width="110" height="50" filter="url(#shadow)" />
+        <text x="260" y="393" class="principle-number">P3</text>
+        <text x="260" y="406">Stakeholder</text>
+        <text x="260" y="418" font-size="9" opacity="0.9">Engagement</text>
+      </g>
+
+      <!-- Strategic Layer: Principles 4 & 5 -->
+      <g class="principle-box strategic" data-principle="4" onclick="showInfo(4)">
+        <rect x="485" y="375" width="110" height="50" filter="url(#shadow)" />
+        <text x="540" y="393" class="principle-number">P4</text>
+        <text x="540" y="406">Focus on</text>
+        <text x="540" y="418" font-size="9" opacity="0.9">Value</text>
+      </g>
+
+      <g class="principle-box strategic" data-principle="5" onclick="showInfo(5)">
+        <rect x="235" y="205" width="110" height="50" filter="url(#shadow)" />
+        <text x="290" y="223" class="principle-number">P5</text>
+        <text x="290" y="236">Systems</text>
+        <text x="290" y="248" font-size="9" opacity="0.9">Thinking</text>
+      </g>
+
+      <!-- Execution Layer: Principles 7, 8, 9, 10, 11 -->
+      <g class="principle-box execution" data-principle="7" onclick="showInfo(7)">
+        <rect x="455" y="205" width="110" height="50" filter="url(#shadow)" />
+        <text x="510" y="223" class="principle-number">P7</text>
+        <text x="510" y="236">Tailor</text>
+        <text x="510" y="248" font-size="9" opacity="0.9">Context-Based</text>
+      </g>
+
+      <g class="principle-box execution" data-principle="8" onclick="showInfo(8)">
+        <rect x="165" y="295" width="110" height="50" filter="url(#shadow)" />
+        <text x="220" y="313" class="principle-number">P8</text>
+        <text x="220" y="326">Build Quality</text>
+        <text x="220" y="338" font-size="9" opacity="0.9">In</text>
+      </g>
+
+      <g class="principle-box execution" data-principle="9" onclick="showInfo(9)">
+        <rect x="525" y="295" width="110" height="50" filter="url(#shadow)" />
+        <text x="580" y="313" class="principle-number">P9</text>
+        <text x="580" y="326">Navigate</text>
+        <text x="580" y="338" font-size="9" opacity="0.9">Complexity</text>
+      </g>
+
+      <g class="principle-box execution" data-principle="10" onclick="showInfo(10)">
+        <rect x="125" y="195" width="110" height="50" filter="url(#shadow)" />
+        <text x="180" y="213" class="principle-number">P10</text>
+        <text x="180" y="226">Optimize</text>
+        <text x="180" y="238" font-size="9" opacity="0.9">Risk</text>
+      </g>
+
+      <g class="principle-box execution" data-principle="11" onclick="showInfo(11)">
+        <rect x="565" y="195" width="110" height="50" filter="url(#shadow)" />
+        <text x="620" y="213" class="principle-number">P11</text>
+        <text x="620" y="226">Adaptability</text>
+        <text x="620" y="238" font-size="9" opacity="0.9">& Resiliency</text>
+      </g>
+
+      <!-- Realization Layer: Principle 12 -->
+      <g class="principle-box realization" data-principle="12" onclick="showInfo(12)">
+        <rect x="345" y="25" width="110" height="50" filter="url(#shadow)" />
+        <text x="400" y="43" class="principle-number">P12</text>
+        <text x="400" y="56">Enable</text>
+        <text x="400" y="68" font-size="9" opacity="0.9">Change</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Legend Panel -->
+  <div class="legend-panel">
+    <h3>Five Layers</h3>
+    
+    <div class="legend-layer">
+      <h4><div class="legend-color foundation"></div> Foundation</h4>
+      <ul>
+        <li>P1: Stewardship</li>
+        <li>P6: Leadership</li>
+      </ul>
+      <p style="font-size: 10px; margin: 4px 0 0 0; color: #5b6b7a;">Core ethics, integrity, and behavioral models.</p>
+    </div>
+
+    <div class="legend-layer">
+      <h4><div class="legend-color relational"></div> Relational</h4>
+      <ul>
+        <li>P2: Collaborative Team</li>
+        <li>P3: Stakeholder Engagement</li>
+      </ul>
+      <p style="font-size: 10px; margin: 4px 0 0 0; color: #5b6b7a;">People, trust, communication, co-creation.</p>
+    </div>
+
+    <div class="legend-layer">
+      <h4><div class="legend-color strategic"></div> Strategic</h4>
+      <ul>
+        <li>P4: Focus on Value</li>
+        <li>P5: Systems Thinking</li>
+      </ul>
+      <p style="font-size: 10px; margin: 4px 0 0 0; color: #5b6b7a;">Purpose, outcomes, holistic context.</p>
+    </div>
+
+    <div class="legend-layer">
+      <h4><div class="legend-color execution"></div> Execution</h4>
+      <ul>
+        <li>P7: Tailor</li>
+        <li>P8: Build Quality In</li>
+        <li>P9: Navigate Complexity</li>
+        <li>P10: Optimize Risk</li>
+        <li>P11: Adaptability & Resiliency</li>
+      </ul>
+      <p style="font-size: 10px; margin: 4px 0 0 0; color: #5b6b7a;">How work gets done; practices and responses.</p>
+    </div>
+
+    <div class="legend-layer">
+      <h4><div class="legend-color realization"></div> Realization</h4>
+      <ul>
+        <li>P12: Enable Change</li>
+      </ul>
+      <p style="font-size: 10px; margin
